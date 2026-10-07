@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Connexion administration — Emmanuel Pakou</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="flex min-h-screen items-center justify-center p-5">
+    <main class="admin-card w-full max-w-md p-7 sm:p-9">
+        <a href="../index.html" class="admin-link text-sm text-zinc-400 hover:text-white">← Retour au portfolio</a>
+        <h1 class="mt-8 text-3xl font-bold">Administration</h1>
+        <p class="mt-2 text-zinc-400">Connecte-toi avec ton compte administrateur.</p>
+
+        <p id="loginError" class="admin-status mt-5 rounded-xl border border-red-400/30 bg-red-950/50 p-3 text-sm text-red-200" role="alert"></p>
+        <form id="loginForm" class="mt-6 space-y-5">
+            <div>
+                <label for="email" class="mb-2 block text-sm text-zinc-300">Adresse e-mail</label>
+                <input id="email" name="email" class="admin-input" type="email" autocomplete="username" required>
+            </div>
+            <div>
+                <label for="password" class="mb-2 block text-sm text-zinc-300">Mot de passe</label>
+                <input id="password" name="password" class="admin-input" type="password" autocomplete="current-password" required>
+            </div>
+            <button class="admin-button admin-button-primary w-full" type="submit">Se connecter</button>
+        </form>
+    </main>
+    <script type="module" src="js/login.js"></script>
+</body>
+</html>

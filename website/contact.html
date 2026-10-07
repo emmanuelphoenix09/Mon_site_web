@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- EmailJS pour envoyer les emails -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden page-background">
+
+    <!-- HEADER / NAV -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/90 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="flex items-center gap-2 hover:opacity-80 transition">
+                    <div class="w-8 h-8 bg-orange-500 rounded-xl flex items-center justify-center text-xl font-bold">E</div>
+                    <h1 class="text-2xl font-semibold tracking-tight">Emmanuel</h1>
+                </a>
+            </div>
+
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="apropos.html" class="nav-link">À propos</a>
+                <a href="projets.html" class="nav-link">Projets</a>
+                <a href="competences.html" class="nav-link">Compétences</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <!-- CV Button + Flag -->
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-1 text-sm">
+                    <img src="https://flagcdn.com/w40/ga.png" alt="Gabon" class="w-6 h-4 rounded">
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-zinc-900 border-t border-white/10 px-6 py-6">
+            <div class="flex flex-col gap-6 text-lg">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="apropos.html" class="nav-link">À propos</a>
+                <a href="projets.html" class="nav-link">Projets</a>
+                <a href="competences.html" class="nav-link">Compétences</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================
+         PAGE CONTACT
+         Formulaire de contact avec informations et liens sociaux
+         ======================================== -->
+    <section class="py-24 pt-32">
+        <div class="max-w-4xl mx-auto px-6">
+            <!-- TITRE PRINCIPAL -->
+            <h2 class="section-title text-4xl md:text-5xl font-bold text-center mb-16">Me contacter</h2>
+            
+            <!-- GRILLE 2 COLONNES: Infos gauche, Formulaire droite -->
+            <div class="grid md:grid-cols-2 gap-16 items-start mb-16">
+                <!-- COLONNE 1: INFORMATIONS DE CONTACT -->
+                <div class="space-y-8">
+                    <!-- CARTE EMAIL -->
+                    <div class="bg-zinc-900/60 backdrop-blur-lg rounded-2xl p-6 border border-white/10 shadow-xl">
+                        <!-- Icône et contenu email -->
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-envelope text-2xl text-orange-400"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm text-zinc-400">Email</p>
+                                <a data-profile="email" href="mailto:emmanuelphoenix09@gmail.com" class="font-semibold break-all hover:text-orange-400 transition">emmanuelphoenix09@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- CARTE WHATSAPP -->
+                    <div class="bg-zinc-900/60 backdrop-blur-lg rounded-2xl p-6 border border-white/10 shadow-xl">
+                        <!-- Icône et lien WhatsApp -->
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fab fa-whatsapp text-2xl text-orange-400"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm text-zinc-400">WhatsApp</p>
+                                <a data-profile="whatsapp" href="https://wa.me/24176542925?text=Bonjour%20Emmanuel" target="_blank" rel="noopener noreferrer" class="font-semibold hover:text-orange-400 transition">+241 76 54 29 25</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARTE TÉLÉPHONE -->
+                    <div class="bg-zinc-900/60 backdrop-blur-lg rounded-2xl p-6 border border-white/10 shadow-xl">
+                        <!-- Icône et numéro de téléphone -->
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-phone text-2xl text-orange-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-zinc-400">Téléphone</p>
+                                <a data-profile="phone" href="tel:+24176542925" class="font-semibold hover:text-orange-400 transition">+241 76 54 29 25</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARTE TÉLÉPHONE -->
+                    <div class="bg-zinc-900/60 backdrop-blur-lg rounded-2xl p-6 border border-white/10 shadow-xl">
+                        <!-- Icône et numéro de téléphone -->
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-phone text-2xl text-orange-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-zinc-400">Téléphone</p>
+                                <a data-profile="phone_secondary" href="tel:+24160340755" class="font-semibold hover:text-orange-400 transition">+241 60 34 07 55</a>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- ========================================
+                         RÉSEAUX SOCIAUX
+                         Liens vers les plateformes principales (LinkedIn, Instagram, Behance, GitHub)
+                         ======================================== -->
+                    <div id="socialLinksSection" class="pt-6 border-t border-white/10">
+                        <p class="text-sm text-zinc-400 mb-4">Suivez-moi sur les réseaux</p>
+                        <!-- Conteneur pour les 4 boutons sociaux -->
+                        <div id="socialLinkItems" class="flex gap-4">
+                            <!-- Icône LinkedIn -->
+                            <a href="#" class="w-12 h-12 bg-zinc-900 hover:bg-orange-500 rounded-lg flex items-center justify-center transition-all duration-300">
+                                <i class="fab fa-linkedin text-xl"></i>
+                            </a>
+                            <!-- Icône Instagram -->
+                            <a href="#" class="w-12 h-12 bg-zinc-900 hover:bg-orange-500 rounded-lg flex items-center justify-center transition-all duration-300">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <!-- Icône Behance -->
+                            <a href="#" class="w-12 h-12 bg-zinc-900 hover:bg-orange-500 rounded-lg flex items-center justify-center transition-all duration-300">
+                                <i class="fab fa-behance text-xl"></i>
+                            </a>
+                            <!-- Icône GitHub -->
+                            <a href="#" class="w-12 h-12 bg-zinc-900 hover:bg-orange-500 rounded-lg flex items-center justify-center transition-all duration-300">
+                                <i class="fab fa-github text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLONNE 2: FORMULAIRE DE CONTACT -->
+                <div>
+                    <!-- ========================================
+                         FORMULAIRE
+                         Formulaire avec 4 champs (nom, email, sujet, message)
+                         Appelle handleSubmit() au submit
+                         ======================================== -->
+                    <form id="contactForm" onsubmit="handleSubmit(event)" class="space-y-6">
+                        <!-- CHAMP NOM -->
+                        <div>
+                            <label class="block text-sm mb-2 text-zinc-400">Nom complet</label>
+                            <!-- Input texte avec bordure qui change au focus (border-orange-400) -->
+                            <input id="messageNom" type="text" required class="w-full bg-zinc-900 border border-white/10 rounded-2xl px-6 py-3 focus:border-orange-400 focus:bg-zinc-800/50 outline-none transition" placeholder="Votre nom">
+                        </div>
+
+                        <!-- CHAMP EMAIL -->
+                        <div>
+                            <label class="block text-sm mb-2 text-zinc-400">Email</label>
+                            <input id="messageEmail" type="email" required class="w-full bg-zinc-900 border border-white/10 rounded-2xl px-6 py-3 focus:border-orange-400 focus:bg-zinc-800/50 outline-none transition" placeholder="Votre email">
+                        </div>
+
+                        <!-- CHAMP SUJET -->
+                        <div>
+                            <label class="block text-sm mb-2 text-zinc-400">Sujet</label>
+                            <input id="messageSubject" type="text" required class="w-full bg-zinc-900 border border-white/10 rounded-2xl px-6 py-3 focus:border-orange-400 focus:bg-zinc-800/50 outline-none transition" placeholder="Sujet du message">
+                        </div>
+
+                        <!-- CHAMP MESSAGE -->
+                        <div>
+                            <label class="block text-sm mb-2 text-zinc-400">Message</label>
+                            <!-- Textarea: 5 rangs, resize: none pour empêcher le redimensionnement -->
+                            <textarea id="messageContent" required rows="5" class="w-full bg-zinc-900 border border-white/10 rounded-2xl px-6 py-3 focus:border-orange-400 focus:bg-zinc-800/50 outline-none transition resize-none" placeholder="Votre message..."></textarea>
+                        </div>
+
+                        <!-- BOUTON SUBMIT -->
+                        <button type="submit" 
+                                class="w-full px-6 py-4 bg-orange-500 hover:bg-orange-600 text-lg font-semibold rounded-2xl flex items-center justify-center gap-3 transition-all">
+                            Envoyer le message
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ========================================
+                 MESSAGE DE SUCCÈS
+                 Affiché après soumission du formulaire, remplace le formulaire
+                 Caché par défaut avec classe 'hidden'
+                 ======================================== -->
+            <div id="successMessage" class="hidden bg-green-500/20 border border-green-500 rounded-2xl p-6 text-center">
+                <i class="fas fa-check-circle text-3xl text-green-500 mb-3 block"></i>
+                <p class="text-lg font-semibold">Message envoyé avec succès !</p>
+                <p class="text-zinc-400 mt-2">Merci pour votre message. Je vous répondrai dès que possible.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOUTON RETOUR EN HAUT -->
+    <div id="backToTop" class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-12 border-t border-white/10 mt-16">
+        <div class="max-w-7xl mx-auto px-6 text-center text-sm text-zinc-400">
+            <p>© 2026 Emmanuel — Libreville, Gabon</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="module" src="js/site-content.js"></script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compétences</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden page-background">
+
+    <!-- HEADER / NAV -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/90 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="flex items-center gap-2 hover:opacity-80 transition">
+                    <div class="w-8 h-8 bg-orange-500 rounded-xl flex items-center justify-center text-xl font-bold">E</div>
+                    <h1 class="text-2xl font-semibold tracking-tight">Emmanuel</h1>
+                </a>
+            </div>
+
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="apropos.html" class="nav-link">À propos</a>
+                <a href="projets.html" class="nav-link">Projets</a>
+                <a href="competences.html" class="nav-link">Compétences</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <!-- CV Button + Flag -->
+            <div class="flex items-center gap-4">
+                <a data-profile-href="cv_url" href="cv/cv_emmanuel_pakou.pdf" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-2 px-5 py-2.5 bg-white text-zinc-900 rounded-2xl font-semibold text-sm hover:bg-orange-500 hover:text-white transition-all">
+                    <i class="fas fa-download"></i>
+                    Télécharger CV
+                </a>
+                <div class="flex items-center gap-1 text-sm">
+                    <img src="https://flagcdn.com/w40/ga.png" alt="Gabon" class="w-6 h-4 rounded">
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-zinc-900 border-t border-white/10 px-6 py-6">
+            <div class="flex flex-col gap-6 text-lg">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="apropos.html" class="nav-link">À propos</a>
+                <a href="projets.html" class="nav-link">Projets</a>
+                <a href="competences.html" class="nav-link">Compétences</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a data-profile-href="cv_url" href="cv/cv_emmanuel_pakou.pdf" target="_blank" rel="noopener noreferrer" class="nav-link">Télécharger CV</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================
+         PAGE COMPÉTENCES
+         Affichage des compétences de design, développement et soft skills
+         avec barres animées et cartes informatives
+         ======================================== -->
+    <section class="py-24 bg-zinc-900 pt-32">
+        <div class="max-w-6xl mx-auto px-6">
+            <!-- TITRE PRINCIPAL ET SOUS-TITRE -->
+            <h2 class="section-title text-4xl md:text-5xl font-bold text-center mb-16">Mes Compétences</h2>
+            <p id="skillsLoadStatus" class="mb-8 text-sm text-zinc-300" role="status" aria-live="polite"></p>
+            <div id="dynamicSkills" class="hidden"></div>
+            <div id="staticSkills">
+            
+            <!-- GRILLE 2 COLONNES: Design vs Développement -->
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- COLONNE 1: COMPÉTENCES DE DESIGN & CRÉATION -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-8 text-orange-400">Design & Création</h3>
+                    <!-- Conteneur pour compétences créatives (Photoshop, Illustrator, Premiere, Blender, Archicad) -->
+                    <div class="space-y-8">
+                        <!-- PHOTOSHOP - 95% -->
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <div class="flex items-center gap-3"><i class="fas fa-paint-brush text-2xl"></i> Photoshop</div>
+                                <span class="font-mono">95%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress w-[95%]"></div></div>
+                        </div>
+                        <!-- ILLUSTRATOR - 95% -->
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <div class="flex items-center gap-3"><i class="fas fa-vector-square text-2xl"></i> Illustrator</div>
+                                <span class="font-mono">95%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress w-[95%]"></div></div>
+                        </div>
+                        <!-- PREMIERE PRO - 50% -->
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <div class="flex items-center gap-3"><i class="fas fa-film text-2xl"></i> Premiere Pro</div>
+                                <span class="font-mono">50%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress w-[50%]"></div></div>
+                        </div>
+                        <!-- BLENDER - 45% -->
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <div class="flex items-center gap-3"><i class="fas fa-cube text-2xl"></i> Blender</div>
+                                <span class="font-mono">45%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress w-[45%]"></div></div>
+                        </div>
+                        <!-- MAINTENANCE & SUPPORT IT - 85% -->
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <div class="flex items-center gap-3"><i class="fas fa-tools text-2xl"></i> Maintenance & Support IT</div>
+                                <span class="font-mono">85%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress w-[85%]"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLONNE 2: COMPÉTENCES BUREAUTIQUE & AUTRES -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-8 text-orange-400">Bureautique & Outils</h3>
+                    <!-- Conteneur pour compétences bureautiques et de programmation -->
+                    <div class="space-y-8">
+                        <!-- WORD - 100% -->
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <div class="flex items-center gap-3"><i class="fas fa-file-word text-2xl"></i> Word</div>
+                                <span class="font-mono">100%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress w-[100%]"></div></div>
+                        </div>
+                        <!-- EXCEL - 95% -->
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <div class="flex items-center gap-3"><i class="fas fa-file-excel text-2xl"></i> Excel</div>
+                                <span class="font-mono">95%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress w-[95%]"></div></div>
+                        </div>
+                        <!-- POWERPOINT - 90% -->
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <div class="flex items-center gap-3"><i class="fas fa-file-powerpoint text-2xl"></i> PowerPoint</div>
+                                <span class="font-mono">90%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress w-[90%]"></div></div>
+                        </div>
+                        <!-- PYTHON - 50% -->
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <div class="flex items-center gap-3"><i class="fab fa-python text-2xl"></i> Python</div>
+                                <span class="font-mono">50%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress w-[50%]"></div></div>
+                        </div>
+                        <!-- HTML / CSS / TAILWIND - 95% -->
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <div class="flex items-center gap-3"><i class="fas fa-code text-2xl"></i> HTML / CSS / Tailwind</div>
+                                <span class="font-mono">95%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress w-[95%]"></div></div>
+                        </div>
+                        <!-- JAVASCRIPT / TYPESCRIPT - 85% -->
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <div class="flex items-center gap-3"><i class="fab fa-js text-2xl"></i> JavaScript / TypeScript</div>
+                                <span class="font-mono">85%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress w-[85%]"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================
+                 AUTRES COMPÉTENCES - GRILLE DE 6 CARTES
+                 Compétences supplémentaires organisées par catégorie
+                 ======================================== -->
+            <!-- Séparation visuelle avec ligne horizontale -->
+            <div class="mt-16 pt-16 border-t border-white/10">
+                <h3 class="text-2xl font-bold mb-8 text-orange-400">Autres compétences</h3>
+                
+                <!-- Grille responsive: 1 colonne mobile, 3 colonnes desktop -->
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- CARTE 1: MAINTENANCE INFORMATIQUE -->
+                    <div class="bg-zinc-800/50 rounded-2xl p-6 border border-white/5">
+                        <!-- Icône outils (maintenance) -->
+                        <i class="fas fa-wrench text-3xl text-orange-400 mb-4 block"></i>
+                        <h4 class="font-semibold text-lg mb-2">Maintenance Informatique</h4>
+                        <p class="text-zinc-400">Réparation Ordinateurs, Imprimantes, Sécurité WiFi</p>
+                    </div>
+
+                    <!-- CARTE 2: ADMINISTRATION DOCUMENTS -->
+                    <div class="bg-zinc-800/50 rounded-2xl p-6 border border-white/5">
+                        <!-- Icône documents -->
+                        <i class="fas fa-file-alt text-3xl text-orange-400 mb-4 block"></i>
+                        <h4 class="font-semibold text-lg mb-2">Administration</h4>
+                        <p class="text-zinc-400">Documentation, Reporting, Gestion</p>
+                    </div>
+
+                    <!-- CARTE 3: GESTION D'ÉQUIPE -->
+                    <div class="bg-zinc-800/50 rounded-2xl p-6 border border-white/5">
+                        <!-- Icône équipe -->
+                        <i class="fas fa-people-arrows text-3xl text-orange-400 mb-4 block"></i>
+                        <h4 class="font-semibold text-lg mb-2">Gestion d'équipe</h4>
+                        <p class="text-zinc-400">Collaboration, Leadership, Coordination</p>
+                    </div>
+
+                    <!-- CARTE 4: TRAVAIL SOUS PRESSION -->
+                    <div class="bg-zinc-800/50 rounded-2xl p-6 border border-white/5">
+                        <!-- Icône défi -->
+                        <i class="fas fa-crown text-3xl text-orange-400 mb-4 block"></i>
+                        <h4 class="font-semibold text-lg mb-2">Travail Sous Pression</h4>
+                        <p class="text-zinc-400">Résilience, Adaptabilité, Performance</p>
+                    </div>
+
+                    <!-- CARTE 5: DESIGN CRÉATIF -->
+                    <div class="bg-zinc-800/50 rounded-2xl p-6 border border-white/5">
+                        <!-- Icône palette -->
+                        <i class="fas fa-palette text-3xl text-orange-400 mb-4 block"></i>
+                        <h4 class="font-semibold text-lg mb-2">Design Créatif</h4>
+                        <p class="text-zinc-400">Photoshop, Illustrator, UX/UI</p>
+                    </div>
+
+                    <!-- CARTE 6: LANGUES -->
+                    <div class="bg-zinc-800/50 rounded-2xl p-6 border border-white/5">
+                        <!-- Icône langue -->
+                        <i class="fas fa-globe text-3xl text-orange-400 mb-4 block"></i>
+                        <h4 class="font-semibold text-lg mb-2">Langues</h4>
+                        <p class="text-zinc-400">Français (Natif), Anglais (Académique)</p>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOUTON RETOUR EN HAUT -->
+    <div id="backToTop" class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-12 border-t border-white/10 mt-16">
+        <div class="max-w-7xl mx-auto px-6 text-center text-sm text-zinc-400">
+            <p>© 2026 Emmanuel — Libreville, Gabon</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="module" src="js/site-content.js"></script>
+</body>
+</html>

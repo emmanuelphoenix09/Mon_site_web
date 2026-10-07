@@ -1,0 +1,229 @@
+﻿<!-- ========================================
+     PORTFOLIO EMMANUEL - PAGE PROJETS
+     Showcase de tous les travaux et réalisations
+     ======================================== -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emmanuel • Projets</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden page-background">
+
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/90 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="flex items-center gap-2 hover:opacity-80 transition">
+                    <div class="w-8 h-8 bg-orange-500 rounded-xl flex items-center justify-center text-xl font-bold">E</div>
+                    <h1 class="text-2xl font-semibold tracking-tight">Emmanuel</h1>
+                </a>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="apropos.html" class="nav-link">À propos</a>
+                <a href="projets.html" class="nav-link">Projets</a>
+                <a href="competences.html" class="nav-link">Compétences</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-1 text-sm">
+                    <img src="https://flagcdn.com/w40/ga.png" alt="Gabon" class="w-6 h-4 rounded">
+                </div>
+                <button onclick="toggleMobileMenu()" class="md:hidden text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-zinc-900 border-t border-white/10 px-6 py-6">
+            <div class="flex flex-col gap-6 text-lg">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="apropos.html" class="nav-link">À propos</a>
+                <a href="projets.html" class="nav-link">Projets</a>
+                <a href="competences.html" class="nav-link">Compétences</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sticky-subnav sticky z-40 bg-zinc-950/80 py-4 border-b border-white/10">
+        <div id="projectFilters" class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center gap-3 md:gap-6">
+            <button class="filter-btn active border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]" data-filter="all">Tous</button>
+            <button class="filter-btn border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]" data-filter="design">Design</button>
+            <button class="filter-btn border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]" data-filter="informatique">Informatique</button>
+            <button class="filter-btn border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]" data-filter="reseaux">Réseaux</button>
+            <button class="filter-btn border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]" data-filter="communication">Communication</button>
+            <button class="filter-btn border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]" data-filter="chantier">Secrétariat technique</button>
+        </div>
+    </div>
+
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16 max-w-3xl">
+                <p class="text-sm uppercase tracking-[0.3em] text-orange-400 mb-4">Portfolio</p>
+                <h2 class="text-4xl md:text-5xl font-bold mb-5">Des projets concrets, utiles et visuellement solides</h2>
+                <p class="text-zinc-300 text-lg">
+                    Chaque réalisation exprime une logique de solution : améliorer la communication, organiser les systèmes et créer des outils plus efficaces pour les personnes et les organisations.
+                </p>
+            </div>
+
+            <p id="projectsLoadStatus" class="mb-8 text-sm text-zinc-300" role="status" aria-live="polite"></p>
+            <div id="dynamicProjects" class="hidden"></div>
+            <div id="staticProjects">
+            <div class="project-section" data-category="design">
+                <h2 id="design-section" class="text-3xl font-bold mb-12 border-l-4 border-orange-500 pl-6 scroll-mt-40">Design & Identité Visuelle</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
+                    <div class="project-card group" data-category="design">
+                        <div class="aspect-video bg-zinc-950/40 rounded-xl overflow-hidden mb-6 cursor-pointer" onclick="openLightbox('images/nouriture.webp')">
+                            <img src="images/nouriture.webp" alt="Design Culinaire" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">MAHE Cuisine</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">Conception de l'affiche publicitaire et du menu d'un service traiteur africain.</p>
+                        </div>
+                    </div>
+                    <div class="project-card group" data-category="design">
+                        <div class="aspect-video bg-zinc-950/40 rounded-xl overflow-hidden mb-6 cursor-pointer" onclick="openLightbox('images/dépôt.webp')">
+                            <img src="images/dépôt.webp" alt="Logo Design" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Logo Dépôt de Boisson</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">Identité visuelle minimaliste pour un distributeur agréé de SOBRAGA.</p>
+                        </div>
+                    </div>
+                    <div class="project-card group" data-category="communication">
+                        <div class="aspect-video bg-zinc-950/40 rounded-xl overflow-hidden mb-6 cursor-pointer" onclick="openLightbox('images/invitation.webp')">
+                           <img src="images/invitation.webp" alt="Invitation Mariage" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Invitation de Mariage</h3>
+                            <p class="text-zinc-400 text-sm">Design élégant d'un billet d'invitation pour cérémonie de mariage.</p>
+                        </div>
+                    </div>
+                    <div class="project-card group" data-category="communication">
+                        <div class="aspect-video bg-zinc-950/40 rounded-xl overflow-hidden mb-6 cursor-pointer" onclick="openLightbox('images/formation.webp')">
+                            <img src="images/formation.webp" alt="Formation Bureautique" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div><h3 class="text-xl font-bold mb-2">Affiche Formation Bureautique</h3><p class="text-zinc-400 text-sm">Support visuel de communication pour une formation en informatique.</p></div>
+                    </div>
+                    <div class="project-card group" data-category="design">
+                        <div class="aspect-video bg-zinc-950/40 rounded-xl overflow-hidden mb-6 cursor-pointer" onclick="openLightbox('images/masquotte.png')">
+                            <img src="images/masquotte.png" alt="Mascotte Canard" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div><h3 class="text-xl font-bold mb-2">Création Mascotte PhoeniArt</h3><p class="text-zinc-400 text-sm">Character design coloré et chaleureux pour une marque de boissons.</p></div>
+                    </div>
+                    <div class="project-card group" data-category="communication">
+                        <div class="aspect-video bg-zinc-950/40 rounded-xl overflow-hidden mb-6 cursor-pointer" onclick="openLightbox('images/1 (27).webp')">
+                            <img src="images/1 (27).webp" alt="Cabinet de formation" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">TaxiPay - Branding</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">Conception d'identité visuelle et supports de communication pour une formation de chauffeurs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-section" data-category="informatique">
+                <h2 id="conception-section" class="text-3xl font-bold mb-12 border-l-4 border-orange-500 pl-6 scroll-mt-40">Conception & Gestion de Systèmes</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
+                    <div class="project-card group" data-category="informatique">
+                        <div class="aspect-video bg-zinc-950/40 rounded-xl overflow-hidden mb-6 cursor-pointer" onclick="openLightbox('images/1 (15).webp')">
+                            <img src="images/1 (15).webp" alt="Projet Informatique" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">App Mobile & Windows</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">Développement d'une solution numérique pour gestion mobile et bureau.</p>
+                        </div>
+                    </div>
+                    <div class="project-card group" data-category="reseaux">
+                        <div class="aspect-video bg-zinc-950/40 rounded-xl overflow-hidden mb-6 cursor-pointer" onclick="openLightbox('images/1 (22).webp')">
+                            <img src="images/1 (22).webp" alt="Mise en réseau" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Installation de réseau</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">Mise en place d'infrastructures réseau pour une meilleure performance et sécurité.</p>
+                        </div>
+                    </div>
+                    <div class="project-card group" data-category="informatique">
+                        <div class="aspect-video bg-zinc-950/40 rounded-xl overflow-hidden mb-6 cursor-pointer" onclick="openLightbox('images/1 (23).webp')">
+                            <img src="images/1 (23).webp" alt="TaxiPay Mockup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">TaxiPay - Mockup Identité</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">Présentation visuelle complète de l'identité et des équipements de TaxiPay.</p>
+                        </div>
+                    </div>
+                    <div class="project-card group" data-category="communication">
+                        <div class="aspect-video bg-zinc-950/40 rounded-xl overflow-hidden mb-6 cursor-pointer" onclick="openLightbox('images/1 (24).webp')">
+                            <img src="images/1 (24).webp" alt="TaxiPay Formation Alternative" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Formation TaxiPay - Affiche Alternative</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">Variante de campagne visuelle pour une formation à l'usage de la solution.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-section" data-category="chantier">
+                <h2 class="text-3xl font-bold mb-12 border-l-4 border-orange-500 pl-6 scroll-mt-40">Secrétariat Technique Chantier</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
+                    <div class="project-card group" data-category="chantier">
+                        <div class="aspect-video bg-zinc-950/40 rounded-xl overflow-hidden mb-6 cursor-pointer" onclick="openLightbox('images/1 (31).webp')">
+                            <img src="images/1 (31).webp" alt="Travaux Maçonnerie" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Coordination Technique Maçonnerie</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">Suivi technique et administratif des travaux de maçonnerie et finitions.</p>
+                        </div>
+                    </div>
+                    <div class="project-card group" data-category="chantier">
+                        <div class="aspect-video bg-zinc-950/40 rounded-xl overflow-hidden mb-6 cursor-pointer" onclick="openLightbox('images/1 (29).webp')">
+                            <img src="images/1 (29).webp" alt="Suivi Travaux Électricité" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Suivi du Montage des parpaings</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">Gestion des interventions et coordination des équipes de maçonnerie.</p>
+                        </div>
+                    </div>
+                    <div class="project-card group" data-category="chantier">
+                        <div class="aspect-video bg-zinc-950/40 rounded-xl overflow-hidden mb-6 cursor-pointer" onclick="openLightbox('images/1 (24).webp')">
+                            <img src="images/1 (24).webp" alt="Préparation Béton" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Suivi Coulage Béton</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">Gestion des plannings, matériel et équipes pendant les opérations béton.</p>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="backToTop" class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <button class="absolute top-10 right-10 text-white text-5xl hover:text-orange-500 transition">&times;</button>
+        <img id="lightbox-img" src="" class="max-w-full max-h-[90vh] object-contain shadow-2xl" onclick="event.stopPropagation()">
+    </div>
+
+    <footer class="bg-black py-12 border-t border-white/10 mt-16">
+        <div class="max-w-7xl mx-auto px-6 text-center text-sm text-zinc-400">
+            <p>© 2026 Emmanuel — Libreville, Gabon</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="module" src="js/projects.js"></script>
+</body>
+</html>

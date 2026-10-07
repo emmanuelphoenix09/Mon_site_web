@@ -1,0 +1,160 @@
+<!-- ========================================
+     PORTFOLIO EMMANUEL - PAGE ACCUEIL
+     ======================================== -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Meta tags pour la page (encodage UTF-8, responsive design) -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden page-background">
+
+    <!-- ========================================
+         NAVIGATION FIXE EN HAUT DE PAGE
+         Cette barre reste en haut même en scrollant (fixed)
+         ======================================== -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/90 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            
+            <!-- Logo et nom du site - cliquable pour revenir à l'accueil -->
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="flex items-center gap-2 hover:opacity-80 transition">
+                    <div class="w-8 h-8 bg-orange-500 rounded-xl flex items-center justify-center text-xl font-bold">E</div>
+                    <h1 class="text-2xl font-semibold tracking-tight">Emmanuel</h1>
+                </a>
+            </div>
+
+            <!-- Menu navigation - visible sur écrans desktop, caché sur mobile (hidden md:flex) -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="apropos.html" class="nav-link">À propos</a>
+                <a href="projets.html" class="nav-link">Projets</a>
+                <a href="competences.html" class="nav-link">Compétences</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <!-- Bouton télécharger CV + drapeau du pays -->
+            <div class="flex items-center gap-4">
+                <!-- Drapeau du Gabon -->
+                <div class="flex items-center gap-1 text-sm">
+                    <img src="https://flagcdn.com/w40/ga.png" alt="Gabon" class="w-6 h-4 rounded">
+                </div>
+
+                <!-- Bouton menu hamburger pour mobile - visible seulement sur petits écrans -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu mobile - caché par défaut (hidden), affiché au clic du bouton hamburger -->
+        <div id="mobileMenu" class="hidden md:hidden bg-zinc-900 border-t border-white/10 px-6 py-6">
+            <div class="flex flex-col gap-6 text-lg">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="apropos.html" class="nav-link">À propos</a>
+                <a href="projets.html" class="nav-link">Projets</a>
+                <a href="competences.html" class="nav-link">Compétences</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================
+         SECTION HÉRO (ACCUEIL)
+         Grande bannière avec image de fond et présentation claire du profil
+         ======================================== -->
+    <main>
+        <section class="hero-bg min-h-screen flex items-center pt-24">
+            <div class="max-w-7xl min-w-0 mx-auto px-6 grid md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-7 text-center md:text-left">
+                    <p data-profile="professional_title" class="text-sm md:text-base uppercase tracking-[0.3em] text-orange-300/90 mb-6">Informaticien · Administrateur IT · Designer</p>
+                    <h1 class="text-5xl md:text-7xl font-black tracking-tight leading-none mb-5 text-white">
+                        <span data-profile="full_name">Emmanuel Pakou Mboumba</span>
+                    </h1>
+                    <p class="text-xl md:text-3xl font-medium text-orange-400 mb-6">
+                        <span data-profile="short_description">Je conçois des solutions informatiques, des applications et des supports numériques pour les entreprises et organisations.</span>
+                    </p>
+                    <p data-profile="long_description" class="text-lg text-zinc-300 mb-10 max-w-2xl">
+                        De l'administration système aux interfaces visuelles, je mets l'innovation au service de la performance, de la clarté et de la satisfaction utilisateur.
+                    </p>
+
+                    <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                        <a href="projets.html" class="px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-3xl text-lg flex items-center gap-3 transition-all cursor-pointer shadow-lg shadow-orange-500/25">
+                            Découvrir mes réalisations
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="contact.html" class="px-8 py-4 border border-white/30 hover:bg-white/10 font-semibold rounded-3xl text-lg transition-all cursor-pointer">
+                            Me contacter
+                        </a>
+                    </div>
+
+                    <div class="mt-10 flex flex-wrap justify-center md:justify-start gap-3 text-sm font-medium">
+                        <span class="px-4 py-2 rounded-full border border-orange-400/50 bg-orange-500/10 text-orange-200">Développement</span>
+                        <span class="px-4 py-2 rounded-full border border-white/15 bg-white/5 text-zinc-200">Réseaux</span>
+                        <span class="px-4 py-2 rounded-full border border-white/15 bg-white/5 text-zinc-200">Maintenance</span>
+                        <span class="px-4 py-2 rounded-full border border-white/15 bg-white/5 text-zinc-200">Design</span>
+                    </div>
+                </div>
+
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative">
+                        <div class="w-72 h-72 md:w-80 md:h-80 rounded-3xl overflow-hidden border-8 border-orange-500 shadow-2xl shadow-orange-500/20">
+                            <img data-profile="photo_url" src="images/profil.webp" alt="Emmanuel" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -bottom-3 right-3 md:-right-3 bg-zinc-900 text-white text-sm font-medium px-6 py-2 rounded-3xl flex items-center gap-2 shadow-xl">
+                            <i class="fas fa-map-marker-alt text-orange-400"></i>
+                            <span data-profile="location">Libreville</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="py-20 bg-zinc-950/60">
+            <div class="max-w-7xl mx-auto px-6">
+                <p id="servicesLoadStatus" class="mb-8 text-sm text-zinc-300" role="status" aria-live="polite"></p>
+                <div id="dynamicServices" class="hidden"></div>
+                <div id="staticServices">
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="bg-zinc-900/70 border border-white/10 rounded-3xl p-7 shadow-xl">
+                        <div class="text-3xl mb-4 text-orange-400"><i class="fas fa-code"></i></div>
+                        <h2 class="text-xl font-bold mb-3">Solutions numériques</h2>
+                        <p class="text-zinc-400">Conception d'applications, outils internes et interfaces orientées utilisateur.</p>
+                    </div>
+                    <div class="bg-zinc-900/70 border border-white/10 rounded-3xl p-7 shadow-xl">
+                        <div class="text-3xl mb-4 text-orange-400"><i class="fas fa-network-wired"></i></div>
+                        <h2 class="text-xl font-bold mb-3">Administration IT</h2>
+                        <p class="text-zinc-400">Installation, maintenance, assistance technique et gestion des infrastructures.</p>
+                    </div>
+                    <div class="bg-zinc-900/70 border border-white/10 rounded-3xl p-7 shadow-xl">
+                        <div class="text-3xl mb-4 text-orange-400"><i class="fas fa-palette"></i></div>
+                        <h2 class="text-xl font-bold mb-3">Design & communication</h2>
+                        <p class="text-zinc-400">Identité visuelle, supports digitaux, branding et visuels marketing.</p>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="backToTop" class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-12 border-t border-white/10 mt-16">
+        <div class="max-w-7xl mx-auto px-6 text-center text-sm text-zinc-400">
+            <p>© 2026 Emmanuel — Libreville, Gabon</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="module" src="js/site-content.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+﻿<!-- ========================================
+     PORTFOLIO EMMANUEL - PAGE À PROPOS
+     Présentation complète et informations
+     ======================================== -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emmanuel • À propos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden page-background">
+
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/90 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="flex items-center gap-2 hover:opacity-80 transition">
+                    <div class="w-8 h-8 bg-orange-500 rounded-xl flex items-center justify-center text-xl font-bold">E</div>
+                    <h1 class="text-2xl font-semibold tracking-tight">Emmanuel</h1>
+                </a>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="apropos.html" class="nav-link">À propos</a>
+                <a href="projets.html" class="nav-link">Projets</a>
+                <a href="competences.html" class="nav-link">Compétences</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-1 text-sm">
+                    <img src="https://flagcdn.com/w40/ga.png" alt="Gabon" class="w-6 h-4 rounded">
+                </div>
+                <button onclick="toggleMobileMenu()" class="md:hidden text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-zinc-900 border-t border-white/10 px-6 py-6">
+            <div class="flex flex-col gap-6 text-lg">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="apropos.html" class="nav-link">À propos</a>
+                <a href="projets.html" class="nav-link">Projets</a>
+                <a href="competences.html" class="nav-link">Compétences</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-24 pt-32 relative" style="background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.8)), url('images/fond.jpg'); background-size: cover; background-position: center;">
+        <div class="max-w-6xl mx-auto px-6">
+            <p class="text-center text-zinc-400 text-sm uppercase tracking-[0.3em] mb-4">Qui suis-je ?</p>
+            <h2 class="section-title text-4xl md:text-5xl font-bold text-center mb-16">À propos de moi</h2>
+
+            <div class="grid md:grid-cols-12 gap-12 items-center mb-20">
+                <div class="md:col-span-4 flex justify-center">
+                    <img data-profile="photo_url" src="images/profil.webp" alt="Emmanuel" class="w-48 h-48 rounded-full object-cover border-4 border-orange-500 shadow-2xl">
+                </div>
+
+                <div class="md:col-span-8">
+                    <p data-profile="long_description" class="text-zinc-200 mb-5 leading-relaxed text-lg text-justify">
+                        Passionné par les technologies et la communication visuelle, je mets mes compétences en informatique, administration IT, design et gestion de projet au service des organisations qui ont besoin de solutions utiles, modernes et fiables.
+                    </p>
+                    <p data-profile-extra-description class="text-zinc-200 leading-relaxed text-lg text-justify">
+                        Mon parcours me place à la croisée de trois expertises : le développement de solutions numériques, l'administration et la maintenance des infrastructures informatiques, ainsi que la création d'identités visuelles et de supports de communication. Cela me permet de concevoir des projets cohérents, du premier besoin à la mise en œuvre concrète.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-20">
+                <div class="bg-zinc-900/60 border border-white/10 rounded-2xl p-8 backdrop-blur-sm">
+                    <div class="text-orange-400 text-3xl mb-4"><i class="fas fa-user-cog"></i></div>
+                    <h3 class="text-xl font-bold mb-3">Profil principal</h3>
+                    <p class="text-zinc-400">Informatique & solutions numériques : administration, maintenance, développement et optimisation des outils.</p>
+                </div>
+                <div class="bg-zinc-900/60 border border-white/10 rounded-2xl p-8 backdrop-blur-sm">
+                    <div class="text-orange-400 text-3xl mb-4"><i class="fas fa-paint-brush"></i></div>
+                    <h3 class="text-xl font-bold mb-3">Expertise complémentaire</h3>
+                    <p class="text-zinc-400">Design graphique et communication visuelle pour renforcer l'image de marque et la visibilité digitale.</p>
+                </div>
+                <div class="bg-zinc-900/60 border border-white/10 rounded-2xl p-8 backdrop-blur-sm">
+                    <div class="text-orange-400 text-3xl mb-4"><i class="fas fa-hard-hat"></i></div>
+                    <h3 class="text-xl font-bold mb-3">Expérience professionnelle</h3>
+                    <p class="text-zinc-400">Secrétariat technique, gestion de chantier et coordination des interventions avec rigueur et suivi.</p>
+                </div>
+            </div>
+
+            <section class="mb-12" aria-labelledby="experience-title">
+                <h3 id="experience-title" class="text-3xl font-bold text-center mb-4">Expériences professionnelles</h3>
+                <p id="experiencesLoadStatus" class="text-sm text-zinc-400 text-center mb-8" role="status" aria-live="polite"></p>
+                <div id="dynamicExperiences" class="hidden grid md:grid-cols-2 gap-8 mb-12"></div>
+            </section>
+
+            <div class="mb-12">
+                <h3 class="text-3xl font-bold text-center mb-10">Mon parcours</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center bg-zinc-900/40 rounded-2xl p-6 border border-white/10">
+                        <div class="w-16 h-16 bg-zinc-800 border-2 border-orange-400 rounded-full flex items-center justify-center text-2xl mx-auto mb-4"><i class="fas fa-book"></i></div>
+                        <p class="text-xl font-bold mb-2">Librairie</p>
+                        <p class="text-sm text-zinc-400">Accueil, gestion de boutique et organisation des services.</p>
+                    </div>
+                    <div class="text-center bg-zinc-900/40 rounded-2xl p-6 border border-white/10">
+                        <div class="w-16 h-16 bg-zinc-800 border-2 border-orange-400 rounded-full flex items-center justify-center text-2xl mx-auto mb-4"><i class="fas fa-briefcase"></i></div>
+                        <p class="text-xl font-bold mb-2">Communication</p>
+                        <p class="text-sm text-zinc-400">Création de visuels, support marketing et identité de marque.</p>
+                    </div>
+                    <div class="text-center bg-zinc-900/40 rounded-2xl p-6 border border-white/10">
+                        <div class="w-16 h-16 bg-zinc-800 border-2 border-orange-400 rounded-full flex items-center justify-center text-2xl mx-auto mb-4"><i class="fas fa-laptop-code"></i></div>
+                        <p class="text-xl font-bold mb-2">Solutions numériques</p>
+                        <p class="text-sm text-zinc-400">Développement et support informatique appliqués aux projets concrets.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="backToTop" class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <footer class="bg-black py-12 border-t border-white/10 mt-16">
+        <div class="max-w-7xl mx-auto px-6 text-center text-sm text-zinc-400">
+            <p>© 2026 Emmanuel — Libreville, Gabon</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="module" src="js/site-content.js"></script>
+</body>
+</html>
