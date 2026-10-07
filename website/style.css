@@ -1282,3 +1282,40 @@ body {
         animation-duration: .01ms !important;
     }
 }
+
+
+.home-about {
+    padding: 0 0 2rem;
+}
+
+.home-about-panel {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 2.5rem 0;
+    border-top: 1px solid rgba(255,255,255,.08);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.home-about-copy {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+    color: #d4d4d8;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+@media (max-width: 767px) {
+    .home-about {
+        padding: 0 0 1rem;
+    }
+
+    .home-about-panel {
+        padding: 2rem 0;
+    }
+
+    .home-about-copy {
+        font-size: .98rem;
+        line-height: 1.7;
+    }
+}
