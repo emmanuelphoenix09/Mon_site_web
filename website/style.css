@@ -826,22 +826,6 @@ body {
 
 .profile-location i { color: #ff9900; }
 
-.profile-card {
-    position: absolute;
-    z-index: 4;
-    right: 2%;
-    top: 15%;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 15px;
-    border: 1px solid rgba(255,255,255,.10);
-    border-radius: 16px;
-    background: rgba(10,10,12,.82);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 20px 50px rgba(0,0,0,.25);
-}
-
 .profile-card-icon {
     width: 35px;
     height: 35px;
