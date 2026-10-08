@@ -162,6 +162,29 @@ function formatLabel(value) {
     return value.replaceAll('_', ' ');
 }
 
+function readImageAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.addEventListener('load', () => {
+            if (typeof reader.result !== 'string') {
+                reject(new Error('Impossible de lire l’image sélectionnée.'));
+                return;
+            }
+            resolve(reader.result);
+        }, { once: true });
+        reader.addEventListener('error', () => {
+            reject(reader.error || new Error('Impossible de lire l’image sélectionnée.'));
+        }, { once: true });
+        reader.readAsDataURL(file);
+    });
+}
+
+function resolvePreviewUrl(value) {
+    if (!value) return null;
+    const baseUrl = new URL('../', window.location.href);
+    return new URL(value, baseUrl).href;
+}
+
 function fieldElement(field, value) {
     const wrapper = create('div', field.type === 'textarea' ? 'sm:col-span-2' : '');
     const label = create('label', 'mb-2 block text-sm text-zinc-300', field.label);
@@ -204,6 +227,56 @@ function fieldElement(field, value) {
         return wrapper;
     }
 
+    if (field.type === 'file' && field.accept?.startsWith('image/')) {
+        const input = document.createElement('input');
+        input.className = 'admin-input';
+        input.id = id;
+        input.name = field.name;
+        input.type = 'file';
+        input.required = Boolean(field.required);
+        input.accept = field.accept;
+
+        const currentUrl = value || null;
+        const previewBox = create('div', 'mt-3 rounded-xl border border-white/10 bg-black/20 p-3');
+        const previewLabel = create('p', 'mb-2 text-xs font-medium text-zinc-400', currentUrl ? 'Aperçu de l’image actuelle' : 'Aperçu de l’image');
+        const preview = document.createElement('img');
+        preview.className = 'max-h-56 w-full rounded-lg object-contain bg-white/5';
+        preview.alt = 'Aperçu de l’image';
+        preview.hidden = !currentUrl;
+        if (currentUrl) preview.src = resolvePreviewUrl(currentUrl);
+
+        const empty = create('p', 'py-8 text-center text-sm text-zinc-500', 'Aucune image enregistrée.');
+        empty.hidden = Boolean(currentUrl);
+        previewBox.append(previewLabel, preview, empty);
+
+        preview.addEventListener('error', () => {
+            preview.hidden = true;
+            empty.hidden = false;
+            empty.textContent = 'Impossible de charger l’aperçu de cette image.';
+        });
+
+        input.addEventListener('change', async () => {
+            const file = input.files?.[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                showError(errorMessage, new Error('Le fichier sélectionné n’est pas une image.'));
+                return;
+            }
+            try {
+                preview.src = await readImageAsDataUrl(file);
+                previewLabel.textContent = 'Aperçu de la nouvelle image';
+                preview.hidden = false;
+                empty.hidden = true;
+                empty.textContent = 'Aucune image enregistrée.';
+            } catch (error) {
+                showError(errorMessage, error);
+            }
+        });
+
+        wrapper.append(label, input, previewBox);
+        return wrapper;
+    }
+
     const input = document.createElement('input');
     input.className = 'admin-input';
     input.id = id;
@@ -225,7 +298,15 @@ function fieldElement(field, value) {
 function renderForm(record = null) {
     editingRecord = record;
     document.getElementById('editorTitle').textContent = record ? 'Modifier le contenu' : 'Ajouter un contenu';
-    form.replaceChildren(...definition.fields.map(field => fieldElement(field, record?.[field.name])));
+    const fileValueMap = {
+        cover_image_file: 'cover_image_url',
+        photo_file: 'photo_url',
+        cv_file: 'cv_url'
+    };
+    form.replaceChildren(...definition.fields.map(field => {
+        const valueKey = fileValueMap[field.name] || field.name;
+        return fieldElement(field, record?.[valueKey]);
+    }));
 
     const actions = create('div', 'sm:col-span-2 flex flex-wrap gap-3 pt-2');
     const save = create('button', 'admin-button admin-button-primary', 'Enregistrer');
