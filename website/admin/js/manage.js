@@ -348,10 +348,46 @@ async function uploadFile(file, folder) {
     if (!file) {
         return null;
     }
-    const path = `${folder}/${crypto.randomUUID()}-${safeFileName(file.name)}`;
-    const { error } = await supabase.storage.from('portfolio').upload(path, file, {
+    let upload = file;
+    let fileName = safeFileName(file.name);
+    let contentType = file.type;
+
+    if (file.type.startsWith('image/')) {
+        const bitmap = await createImageBitmap(file);
+        const maxSize = 1600;
+        const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height));
+        const width = Math.max(1, Math.round(bitmap.width * scale));
+        const height = Math.max(1, Math.round(bitmap.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const context = canvas.getContext('2d');
+        if (!context) {
+            bitmap.close();
+            throw new Error('Impossible de préparer l’image pour le site.');
+        }
+        context.drawImage(bitmap, 0, 0, width, height);
+        bitmap.close();
+
+        upload = await new Promise((resolve, reject) => {
+            canvas.toBlob(blob => {
+                if (!blob || blob.type !== 'image/webp') {
+                    reject(new Error('Impossible de convertir l’image en WebP dans ce navigateur.'));
+                    return;
+                }
+                resolve(blob);
+            }, 'image/webp', 0.82);
+        });
+        fileName = `${crypto.randomUUID()}-image.webp`;
+        contentType = 'image/webp';
+    } else {
+        fileName = `${crypto.randomUUID()}-${fileName}`;
+    }
+
+    const path = `${folder}/${fileName}`;
+    const { error } = await supabase.storage.from('portfolio').upload(path, upload, {
         cacheControl: '31536000',
-        contentType: file.type,
+        contentType,
         upsert: false
     });
     if (error) {

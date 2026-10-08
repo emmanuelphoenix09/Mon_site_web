@@ -82,6 +82,10 @@ l'inventaire actuel.
 - Les projets, compétences, services, profil, expériences et liens sociaux sont
   maintenant chargés depuis Supabase avec conservation du HTML historique en
   cas de panne de réseau.
+- Les images ajoutées depuis l’administration web ou Android sont redimensionnées
+  à 1600 px maximum et converties en WebP (qualité 82 %) avant leur téléversement.
+  Les icônes de service sont converties en WebP en 64 × 64 px ; les CV PDF et
+  les images déjà enregistrées ne sont pas modifiés.
 - L'envoi EmailJS n'est pas configuré : les identifiants sont des placeholders.
 - Les liens sociaux ne sont affichés que si des URLs visibles ont été ajoutées
   dans Supabase.
