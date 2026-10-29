@@ -1506,3 +1506,42 @@ body:not(.catalog-page) .portfolio-mobile-nav { display:none; }
  body:not(.catalog-page) footer { margin-bottom:10px; }
 }
 @media(prefers-reduced-motion:reduce) { body:not(.catalog-page) * { scroll-behavior:auto!important;transition:none!important; } }
+
+/* PHOENIXART — fonds visuels et tarifs du catalogue */
+.catalog-hero {
+  background-image: linear-gradient(105deg, rgba(7,20,38,.98) 0%, rgba(7,20,38,.91) 48%, rgba(7,20,38,.48) 100%), url("images/fond.jpg");
+  background-position:center;
+  background-size:cover;
+}
+.catalog-main {
+  background-image: linear-gradient(rgba(246,248,252,.94),rgba(246,248,252,.97)), url("images/fond.jpg");
+  background-position:center;
+  background-size:cover;
+  background-attachment:fixed;
+}
+.catalog-pricing-note {
+  display:flex; align-items:flex-start; gap:10px;
+  max-width:1180px; margin:0 auto 22px; padding:13px 16px;
+  border:1px solid #f0d7b5; border-radius:13px;
+  background:#fff8ed; color:#78501f; font-size:.82rem; line-height:1.55;
+}
+.catalog-pricing-note i { color:#e77d00; margin-top:3px; }
+.catalog-card-bottom strong { font-size:.91rem; color:#e77d00; letter-spacing:-.02em; }
+body:not(.catalog-page) {
+  background-image:linear-gradient(rgba(245,247,251,.92),rgba(245,247,251,.96)),url("images/fond.jpg") !important;
+  background-position:center top;
+  background-size:cover;
+  background-attachment:fixed;
+}
+body:not(.catalog-page) section > .max-w-7xl,
+body:not(.catalog-page) section > div.max-w-7xl { position:relative; }
+body:not(.catalog-page) .project-card,
+body:not(.catalog-page) .bg-zinc-900\/60,
+body:not(.catalog-page) .bg-zinc-900\/40,
+body:not(.catalog-page) .bg-zinc-800\/50 { backdrop-filter:blur(7px); }
+@media(max-width:767px) {
+  .catalog-main { background-attachment:scroll; }
+  .catalog-pricing-note { margin:0 0 16px; padding:11px 12px; font-size:.75rem; }
+  .catalog-card-bottom strong { font-size:.82rem; }
+  body:not(.catalog-page) { background-attachment:scroll; }
+}
