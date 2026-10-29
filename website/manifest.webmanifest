@@ -1,0 +1,24 @@
+{
+  "name": "Portfolio Emmanuel Pakou Mboumba",
+  "short_name": "Portfolio Emmanuel",
+  "description": "Portfolio professionnel d'Emmanuel Pakou Mboumba.",
+  "lang": "fr",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    {
+      "src": "/images/mascotte.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
