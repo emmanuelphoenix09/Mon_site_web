@@ -1454,3 +1454,55 @@ body {
  .catalog-mobile-nav a.active,.catalog-mobile-nav a:hover { color:#ff9900; }
 }
 @media(prefers-reduced-motion:reduce) { .catalog-card,.catalog-card-image img,.catalog-order { transition:none !important; } }
+
+
+/* PHOENIXART / EMMANUEL — harmonisation de toutes les pages secondaires */
+body:not(.catalog-page) { background:#f5f7fb !important; color:#182338 !important; font-family:Inter,system-ui,-apple-system,sans-serif; padding-bottom:0; }
+body:not(.catalog-page) nav.fixed { background:rgba(255,255,255,.94)!important; border-bottom:1px solid #e6eaf1!important; box-shadow:0 8px 28px rgba(22,37,62,.06); backdrop-filter:blur(18px); }
+body:not(.catalog-page) nav.fixed > div { max-width:1240px; padding-top:15px!important; padding-bottom:15px!important; }
+body:not(.catalog-page) nav.fixed h1 { color:#182338!important; font-size:1.25rem!important; font-weight:800; letter-spacing:-.04em; }
+body:not(.catalog-page) nav.fixed img { border-radius:12px; }
+body:not(.catalog-page) .nav-link { color:#526078!important; padding:10px 2px; transition:color .2s ease; }
+body:not(.catalog-page) .nav-link:hover, body:not(.catalog-page) .nav-link[aria-current="page"] { color:#f28a00!important; }
+body:not(.catalog-page) section { position:relative; }
+body:not(.catalog-page) section > .max-w-7xl, body:not(.catalog-page) section > div.max-w-7xl { max-width:1160px; }
+body:not(.catalog-page) section h2 { letter-spacing:-.04em; line-height:1.12; }
+body:not(.catalog-page) section h3 { letter-spacing:-.025em; }
+body:not(.catalog-page) .text-orange-400, body:not(.catalog-page) .text-orange-500 { color:#e77d00!important; }
+body:not(.catalog-page) .bg-orange-500, body:not(.catalog-page) .bg-orange-600 { background:#f28a00!important; }
+body:not(.catalog-page) .hover\\:bg-orange-500:hover { background:#d97500!important; }
+body:not(.catalog-page) .bg-zinc-950, body:not(.catalog-page) .bg-black { background:#fff!important; }
+body:not(.catalog-page) .bg-zinc-900, body:not(.catalog-page) .bg-zinc-900\\/60, body:not(.catalog-page) .bg-zinc-900\\/40, body:not(.catalog-page) .bg-zinc-800\\/50 { background:#fff!important; }
+body:not(.catalog-page) .text-white { color:#182338!important; }
+body:not(.catalog-page) .text-zinc-400, body:not(.catalog-page) .text-zinc-300 { color:#66748b!important; }
+body:not(.catalog-page) .border-white\\/10, body:not(.catalog-page) .border-white\\/5 { border-color:#e4e9f1!important; }
+body:not(.catalog-page) .rounded-2xl { border-radius:20px; }
+body:not(.catalog-page) .bg-zinc-900\/60, body:not(.catalog-page) .bg-zinc-900\/40, body:not(.catalog-page) .bg-zinc-800\/50 { box-shadow:0 12px 32px rgba(23,42,70,.055); }
+body:not(.catalog-page) .project-card { overflow:hidden; padding:14px; border:1px solid #e5eaf2; border-radius:22px; background:#fff; box-shadow:0 10px 30px rgba(23,42,70,.05); transition:transform .25s ease,box-shadow .25s ease; }
+body:not(.catalog-page) .project-card:hover { transform:translateY(-4px); box-shadow:0 18px 38px rgba(23,42,70,.11); }
+body:not(.catalog-page) .project-card img { border-radius:13px; }
+body:not(.catalog-page) input, body:not(.catalog-page) textarea, body:not(.catalog-page) select { color:#182338!important; background:#fff!important; border:1px solid #dfe5ef!important; border-radius:14px!important; box-shadow:0 3px 10px rgba(20,38,65,.025); }
+body:not(.catalog-page) input:focus, body:not(.catalog-page) textarea:focus, body:not(.catalog-page) select:focus { border-color:#f28a00!important; box-shadow:0 0 0 4px rgba(242,138,0,.12); }
+body:not(.catalog-page) button[type="submit"] { color:#fff!important; border-radius:14px!important; box-shadow:0 8px 18px rgba(242,138,0,.2); }
+body:not(.catalog-page) footer { background:#fff!important; border-top:1px solid #e5eaf2!important; color:#66748b!important; }
+body:not(.catalog-page) footer p { color:#66748b!important; }
+body:not(.catalog-page) .portfolio-mobile-nav { display:none; }
+@media(max-width:767px) {
+ body:not(.catalog-page) { padding-bottom:calc(86px + env(safe-area-inset-bottom)); }
+ body:not(.catalog-page) nav.fixed > div { padding:11px 17px!important; }
+ body:not(.catalog-page) nav.fixed h1 { font-size:1.08rem!important; }
+ body:not(.catalog-page) nav.fixed img { width:34px!important;height:34px!important; }
+ body:not(.catalog-page) section { padding-top:96px!important; padding-bottom:44px!important; }
+ body:not(.catalog-page) section h2 { font-size:clamp(1.8rem,7vw,2.55rem)!important; }
+ body:not(.catalog-page) section h3 { font-size:1.2rem!important; }
+ body:not(.catalog-page) section .grid { gap:14px!important; }
+ body:not(.catalog-page) section .p-8 { padding:20px!important; }
+ body:not(.catalog-page) section .p-6 { padding:17px!important; }
+ body:not(.catalog-page) .project-card { padding:10px; border-radius:17px; }
+ body:not(.catalog-page) .portfolio-mobile-nav { position:fixed; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); left:9px;right:9px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:1000;padding:7px 4px;border:1px solid #e0e6ef;border-radius:19px;background:rgba(255,255,255,.96);box-shadow:0 12px 35px rgba(21,38,65,.16);backdrop-filter:blur(18px); }
+ body:not(.catalog-page) .portfolio-mobile-nav a { display:flex; flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:48px;color:#77839a;font-size:.61rem;font-weight:700; }
+ body:not(.catalog-page) .portfolio-mobile-nav a i { font-size:1rem; }
+ body:not(.catalog-page) .portfolio-mobile-nav a.active, body:not(.catalog-page) .portfolio-mobile-nav a:hover { color:#e77d00; }
+ body:not(.catalog-page) footer { margin-bottom:10px; }
+}
+@media(prefers-reduced-motion:reduce) { body:not(.catalog-page) * { scroll-behavior:auto!important;transition:none!important; } }
