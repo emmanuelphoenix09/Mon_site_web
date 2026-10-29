@@ -329,3 +329,14 @@ function initMobileBottomNav() {
 }
 
 document.addEventListener('DOMContentLoaded', initMobileBottomNav);
+
+
+/* Enregistrement du service worker pour l'installation PWA */
+if ("serviceWorker" in navigator && window.isSecureContext) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js", { scope: "/" })
+            .catch((error) => {
+                console.error("Impossible d'enregistrer le service worker PWA :", error);
+            });
+    });
+}
