@@ -1559,3 +1559,69 @@ body:not(.catalog-page) .bg-zinc-800\/50 { backdrop-filter:blur(7px); }
 .portfolio-mobile-nav a:focus-visible,
 .back-to-top:focus-visible { outline: 3px solid #ffbf69; outline-offset: 3px; }
 .back-to-top { border: 0; padding: 0; }
+
+/* PHOENIXART — arrière-plans photographiques des pages publiques */
+/* Images transmises dans la présentation des services.
+   Les dégradés sombres gardent le texte et les composants lisibles. */
+:root {
+  --phoenix-bg-logo: url("https://images.openai.com/static-rsc-4/PgMsmPsGwLCltcfNBOZ-gCnfyuZJhhmWJePxEP0CQG8qV7yMuwXm_q-5T9qRuEq7T_PzLkIRj7ywhzElytnG7O_XXUyTOaVuLsXdWp2RQrDFCfYt_tn3VlJQbOibtL72si4mn6UtLZM_3exrOhyb-LOD86mIkqzRSN9J39npno-0M11KBXoPx89WrBLFYapc?purpose=fullsize");
+  --phoenix-bg-flyer: url("https://images.openai.com/static-rsc-4/3OR91bvqeCHpTYqhSnLyMz8bNBExrVa2UCTcdVu13QvgYyf-_Uzsrx4i9_mFN0xRiz7im_DAjuThDTKlz_TKKdPXqFE_iKF1BOFNRdZV6VrhOZwNEFJn7nAdrb7oOZSIpWVp9dZZySxV5BUThzEUNDb_OTWqExiigPfio6R6B3oh_xKXInme3WQQdS97CypC?purpose=fullsize");
+  --phoenix-bg-card: url("https://images.openai.com/static-rsc-4/uNyxyQk6OwFU978V-78fvdpf3Lp1ZExVCtPOeQBvdzHR2ENXzJq0_TmhpybBzmCqk-Lnb22XVoU-GD766fXPsxXVEu5CC7XrXXblv3qlY9uVm8snxFNSgURD20SGY8ph1JAS063let5KTFQRq1KTv0bPInYN3xiz80y9iyDp4L40FPaI5LcM65fOTNhHzukO?purpose=fullsize");
+  --phoenix-bg-social: url("https://images.openai.com/static-rsc-4/CRl9D3u6mlXsIamJ0iFyMY0a51C8Jhr5vOnlp7kHVQDtQYdmnbIMIE0Mp8IchbCeWslJH9nSSZnsM0hmHVlCR8jCQs_89EmpdlQAoVUYIYMJt8jf17-xaIavhayLdS4umPMvcIOWbXDHc53wgRnGIEGNbi-7Q5Bi6xgmnfNfAwMgxUcUe8LAJvQQx-zNPpZW?purpose=fullsize");
+}
+
+/* Accueil : visuel graphique discret derrière le bandeau principal. */
+.catalog-hero {
+  background-image:
+    linear-gradient(105deg, rgba(7,9,15,.96) 0%, rgba(7,9,15,.88) 52%, rgba(7,9,15,.66) 100%),
+    var(--phoenix-bg-flyer) !important;
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+
+/* Les autres pages utilisent une image différente, assombrie en arrière-plan. */
+body.page-background:not(.catalog-page) {
+  background-image:
+    linear-gradient(rgba(9,9,11,.91), rgba(9,9,11,.94)),
+    var(--phoenix-bg-logo) !important;
+  background-position:center top;
+  background-size:cover;
+  background-attachment:fixed;
+}
+
+/* À propos : identité et communication visuelle. */
+body:has(#experiencesLoadStatus) {
+  background-image:
+    linear-gradient(rgba(9,9,11,.90), rgba(9,9,11,.95)),
+    var(--phoenix-bg-flyer) !important;
+}
+
+/* Réalisations : visuel de communication numérique en fond. */
+body:has(.project-section) {
+  background-image:
+    linear-gradient(rgba(9,9,11,.90), rgba(9,9,11,.95)),
+    var(--phoenix-bg-social) !important;
+}
+
+/* Compétences : fond inspiré de la carte professionnelle. */
+body:has(.skill-bar) {
+  background-image:
+    linear-gradient(rgba(9,9,11,.91), rgba(9,9,11,.95)),
+    var(--phoenix-bg-card) !important;
+}
+
+/* Contact : fond graphique sobre, sans gêner la lecture du formulaire. */
+body:has(#messageContent) {
+  background-image:
+    linear-gradient(rgba(9,9,11,.91), rgba(9,9,11,.96)),
+    var(--phoenix-bg-flyer) !important;
+}
+
+@media(max-width:767px) {
+  body.page-background:not(.catalog-page) {
+    background-attachment:scroll;
+    background-position:center top;
+  }
+}
+
