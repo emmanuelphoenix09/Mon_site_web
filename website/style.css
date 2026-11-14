@@ -1878,3 +1878,9 @@ body:not(.catalog-page) footer {
   body:has(.project-section) .project-card,
   body:has(.skill-bar) #staticSkills .grid.md\:grid-cols-3 > div { transition:none; }
 }
+
+
+/* Logo PhoenixArt : Phoenix orange, art blanc — en-tête et pied de page */
+.catalog-brand .brand-phoenix { color:#f97316 !important; }
+.catalog-brand .brand-art { color:#fff !important; }
+.catalog-brand strong { display:inline-flex; align-items:baseline; gap:0; }
