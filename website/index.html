@@ -34,14 +34,15 @@
         <img src="images/mascotte.png" alt="" onerror="this.style.display='none'">
         <span><strong>PhoenixArt</strong><small>Votre partenaire numérique</small></span>
       </a>
-      <div class="catalog-nav-links">
+      <div class="catalog-nav-links" id="sitePrimaryNav">
         <a class="active" href="#catalogue">Catalogue</a>
         <a href="apropos.html">À propos</a>
+        <a href="competences.html">Compétences</a>
         <a href="projets.html">Réalisations</a>
         <a href="contact.html">Contact</a>
       </div>
       <a class="catalog-cart" href="contact.html"><i class="fa-solid fa-paper-plane"></i><span>Demander un devis</span></a>
-      <button class="catalog-menu-toggle" aria-label="Afficher la navigation" aria-expanded="false" onclick="document.querySelector('.catalog-nav-links').classList.toggle('is-open');this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')"><i class="fa-solid fa-bars"></i></button>
+      <button type="button" class="catalog-menu-toggle" aria-label="Afficher la navigation" aria-controls="sitePrimaryNav" aria-expanded="false" onclick="const menu=document.getElementById('sitePrimaryNav');const open=menu.classList.toggle('is-open');this.setAttribute('aria-expanded',String(open));this.setAttribute('aria-label',open?'Masquer la navigation':'Afficher la navigation')"><i class="fa-solid fa-bars"></i></button>
     </nav>
   </header>
 
