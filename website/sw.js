@@ -1,4 +1,4 @@
-const CACHE_NAME = "portfolio-emmanuel-v1";
+const CACHE_NAME = "portfolio-emmanuel-v2";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -33,7 +33,30 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
 
-  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (request.method !== "GET") return;
+
+  // Mettre en cache les visuels externes du catalogue pour préserver leur affichage hors ligne.
+  if (url.origin !== self.location.origin) {
+    const trustedImageHosts = ["images.unsplash.com", "images.pexels.com"];
+    if (request.destination !== "image" || !trustedImageHosts.includes(url.hostname)) return;
+
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        try {
+          const response = await fetch(request);
+          if (response.ok || response.type === "opaque") {
+            await cache.put(request, response.clone());
+          }
+          return response;
+        } catch (error) {
+          return new Response("", { status: 504, statusText: "Image indisponible hors ligne" });
+        }
+      })
+    );
+    return;
+  }
 
   if (request.mode === "navigate") {
     event.respondWith(
