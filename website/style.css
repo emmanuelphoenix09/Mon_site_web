@@ -1545,3 +1545,17 @@ body:not(.catalog-page) .bg-zinc-800\/50 { backdrop-filter:blur(7px); }
   .catalog-card-bottom strong { font-size:.82rem; }
   body:not(.catalog-page) { background-attachment:scroll; }
 }
+
+
+/* Accessibilité des commandes de navigation et du retour en haut */
+.catalog-menu-toggle,
+.catalog-cart,
+.catalog-nav-links a,
+.portfolio-mobile-nav a,
+.back-to-top { -webkit-tap-highlight-color: transparent; }
+.catalog-menu-toggle:focus-visible,
+.catalog-cart:focus-visible,
+.catalog-nav-links a:focus-visible,
+.portfolio-mobile-nav a:focus-visible,
+.back-to-top:focus-visible { outline: 3px solid #ffbf69; outline-offset: 3px; }
+.back-to-top { border: 0; padding: 0; }
