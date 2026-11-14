@@ -1559,3 +1559,45 @@ body:not(.catalog-page) .bg-zinc-800\/50 { backdrop-filter:blur(7px); }
 .portfolio-mobile-nav a:focus-visible,
 .back-to-top:focus-visible { outline: 3px solid #ffbf69; outline-offset: 3px; }
 .back-to-top { border: 0; padding: 0; }
+
+
+/* Correctifs de visibilité des commandes sur les pages secondaires */
+body:not(.catalog-page) .back-to-top.visible {
+  color: #fff !important;
+  background: #e77d00 !important;
+  border: 1px solid rgba(255,255,255,.35);
+  box-shadow: 0 8px 24px rgba(18,35,56,.24);
+}
+body:not(.catalog-page) .lightbox .lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 1002;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 50%;
+  color: #fff !important;
+  background: rgba(7,20,38,.92);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0,0,0,.28);
+}
+body:not(.catalog-page) .lightbox .lightbox-close:hover {
+  background: #e77d00;
+}
+body:not(.catalog-page) .lightbox .lightbox-close:focus-visible,
+body:not(.catalog-page) .back-to-top:focus-visible {
+  outline: 3px solid #f28a00;
+  outline-offset: 4px;
+}
+@media (max-width: 767px) {
+  body:not(.catalog-page) .back-to-top {
+    right: 18px;
+    bottom: calc(94px + env(safe-area-inset-bottom));
+  }
+}
