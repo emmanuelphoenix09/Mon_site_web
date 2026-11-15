@@ -92,26 +92,6 @@ function createProjectCard(project, categorySlug) {
     return card;
 }
 
-function renderFilterButtons(categories) {
-    const container = document.getElementById('projectFilters');
-    const buttons = [
-        { label: 'Tous', slug: 'all' },
-        ...categories.map(category => ({ label: category.name, slug: category.slug }))
-    ];
-
-    container.replaceChildren(...buttons.map((category, index) => {
-        const button = makeElement(
-            'button',
-            `filter-btn border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]${index === 0 ? ' active' : ''}`,
-            category.label
-        );
-        button.type = 'button';
-        button.dataset.filter = category.slug;
-        button.addEventListener('click', () => window.filterProjects(category.slug));
-        return button;
-    }));
-}
-
 function renderProjects(projects) {
     const container = document.getElementById('dynamicProjects');
     const categoriesBySlug = new Map();
@@ -146,7 +126,6 @@ function renderProjects(projects) {
     const categories = Array.from(categoriesBySlug.values())
         .sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0) || a.name.localeCompare(b.name, 'fr'));
     container.replaceChildren(...sections.values());
-    renderFilterButtons(categories);
     return true;
 }
 
@@ -166,7 +145,6 @@ async function loadProjects() {
 
         staticProjects.classList.add('hidden');
         databaseProjects.classList.remove('hidden');
-        window.filterProjects('all');
         status.textContent = 'Les projets publiés sont chargés depuis Supabase.';
     } catch (error) {
         console.error('Impossible de charger les projets depuis Supabase.', error);
