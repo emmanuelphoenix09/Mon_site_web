@@ -21,6 +21,25 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+
+    <style>
+      /* Lisibilité renforcée de la page Compétences */
+      body:has(.skill-bar) #staticSkills,
+      body:has(.skill-bar) #dynamicSkills { color: #f8fafc !important; }
+      body:has(.skill-bar) #staticSkills .space-y-8 > div > .flex,
+      body:has(.skill-bar) #dynamicSkills article,
+      body:has(.skill-bar) #dynamicSkills article h4,
+      body:has(.skill-bar) #staticSkills h4 { color: #f8fafc !important; }
+      body:has(.skill-bar) #staticSkills p,
+      body:has(.skill-bar) #dynamicSkills p { color: #e2e8f0 !important; }
+      body:has(.skill-bar) #staticSkills .font-mono,
+      body:has(.skill-bar) #dynamicSkills .font-mono { color: #fdba74 !important; }
+      body:has(.skill-bar) #dynamicSkills article,
+      body:has(.skill-bar) #staticSkills .grid.md\\:grid-cols-3 > div {
+        background: rgba(15, 15, 18, .94) !important;
+      }
+    </style>
+
 </head>
 <body class="bg-zinc-950 text-white overflow-x-hidden page-background">
 
