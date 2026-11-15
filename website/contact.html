@@ -22,6 +22,41 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+
+    <style>
+      /* Lisibilité renforcée de la page Contact */
+      body:has(#contactForm) > section { color:#f8fafc; }
+      body:has(#contactForm) > section .grid > div > .bg-zinc-900\\/60 {
+        background:rgba(15,15,18,.96) !important;
+      }
+      body:has(#contactForm) > section .grid > div > .bg-zinc-900\\/60 p,
+      body:has(#contactForm) #socialLinksSection > p {
+        color:#e2e8f0 !important;
+      }
+      body:has(#contactForm) > section .grid > div > .bg-zinc-900\\/60 a {
+        color:#fff !important;
+      }
+      body:has(#contactForm) #contactForm label {
+        color:#f1f5f9 !important;
+      }
+      body:has(#contactForm) #contactForm input,
+      body:has(#contactForm) #contactForm textarea {
+        color:#fff !important;
+        background:rgba(9,9,11,.96) !important;
+        border-color:rgba(255,255,255,.24) !important;
+      }
+      body:has(#contactForm) #contactForm input::placeholder,
+      body:has(#contactForm) #contactForm textarea::placeholder {
+        color:#cbd5e1 !important;
+        opacity:1;
+      }
+      body:has(#contactForm) #contactForm input:focus,
+      body:has(#contactForm) #contactForm textarea:focus {
+        border-color:#fb923c !important;
+      }
+      body:has(#contactForm) #successMessage p { color:#f8fafc !important; }
+    </style>
+
 </head>
 <body class="bg-zinc-950 text-white overflow-x-hidden page-background">
 
