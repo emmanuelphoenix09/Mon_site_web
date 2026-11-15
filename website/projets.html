@@ -46,17 +46,6 @@
   </nav>
 </header>
 
-    <div class="sticky-subnav sticky z-40 bg-zinc-950/80 py-4 border-b border-white/10">
-        <div id="projectFilters" class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center gap-3 md:gap-6">
-            <button class="filter-btn active border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]" data-filter="all">Tous</button>
-            <button class="filter-btn border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]" data-filter="design">Design</button>
-            <button class="filter-btn border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]" data-filter="informatique">Informatique</button>
-            <button class="filter-btn border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]" data-filter="reseaux">Réseaux</button>
-            <button class="filter-btn border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]" data-filter="communication">Communication</button>
-            <button class="filter-btn border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]" data-filter="chantier">Secrétariat technique</button>
-        </div>
-    </div>
-
     <section class="py-20">
         <div class="max-w-7xl mx-auto px-6">
             <div class="mb-16 max-w-3xl">
@@ -66,6 +55,17 @@
                     Chaque réalisation exprime une logique de solution : améliorer la communication, organiser les systèmes et créer des outils plus efficaces pour les personnes et les organisations.
                 </p>
             </div>
+
+    <div class="project-filters-wrap py-5 mb-10 border-y border-white/10">
+        <div id="projectFilters" class="max-w-7xl mx-auto px-2 flex flex-wrap justify-start gap-2 md:gap-3">
+            <button class="filter-btn active border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]" data-filter="all">Tous</button>
+            <button class="filter-btn border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]" data-filter="design">Design</button>
+            <button class="filter-btn border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]" data-filter="informatique">Informatique</button>
+            <button class="filter-btn border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]" data-filter="reseaux">Réseaux</button>
+            <button class="filter-btn border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]" data-filter="communication">Communication</button>
+            <button class="filter-btn border border-white/10 bg-zinc-900/80 text-white rounded-full px-5 py-2 text-xs md:text-sm font-bold uppercase tracking-[0.18em]" data-filter="chantier">Secrétariat technique</button>
+        </div>
+    </div>
 
             <p id="projectsLoadStatus" class="mb-8 text-sm text-zinc-300" role="status" aria-live="polite"></p>
             <div id="dynamicProjects" class="hidden"></div>
