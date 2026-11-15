@@ -1,9 +1,4 @@
-/* ========================================
-   FONTS & FRAMEWORK
-   Importation de la police Inter via Google Fonts
-   Utilisée partout sur le site via font-family
-   ======================================== */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* Typographie système : aucune requête Google Fonts nécessaire. */
 
 /* ========================================
    VARIABLES GLOBALES (CSS Custom Properties)
@@ -26,7 +21,7 @@ html {
 
 body {
     min-height: 100vh;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background-color: #050505;
 }
 
@@ -44,7 +39,7 @@ button {
    Applique la police Inter et fallbacks à tous les éléments
    ======================================== */
 * {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 /* ========================================
@@ -1884,3 +1879,8 @@ body:not(.catalog-page) footer {
 .catalog-brand .brand-phoenix { color:#f97316 !important; }
 .catalog-brand .brand-art { color:#fff !important; }
 .catalog-brand strong { display:inline-flex; align-items:baseline; gap:0; }
+
+
+/* Icônes SVG locales : indépendantes des polices et CDN tiers. */
+.pa-icon{display:inline-block;width:1em;height:1em;flex:0 0 auto;vertical-align:-.125em;overflow:visible;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pa-icon text{stroke:none;fill:currentColor;font-family:Arial,sans-serif;font-weight:700;text-anchor:middle}
