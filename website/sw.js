@@ -1,4 +1,4 @@
-const CACHE_NAME = "portfolio-emmanuel-v3";
+const CACHE_NAME = "portfolio-emmanuel-v4";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -7,7 +7,11 @@ const APP_SHELL = [
   "/competences.html",
   "/contact.html",
   "/style.css",
-  "/script.js"
+  "/script.js",
+  "/js/icons.js",
+  "/js/site-content.js",
+  "/js/projects.js",
+  "/js/supabase.js"
 ];
 
 self.addEventListener("install", (event) => {
