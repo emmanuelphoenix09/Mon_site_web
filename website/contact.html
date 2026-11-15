@@ -36,6 +36,24 @@
       body:has(#contactForm) > section .grid > div > .bg-zinc-900\\/60 a {
         color:#fff !important;
       }
+      /* Adresse e-mail : taille et contraste renforcés */
+      body:has(#contactForm) a[data-profile="email"] {
+        display:inline-block;
+        max-width:100%;
+        color:#ffb36b !important;
+        font-size:clamp(1rem, 4vw, 1.2rem) !important;
+        font-weight:800 !important;
+        line-height:1.55 !important;
+        letter-spacing:.01em;
+        overflow-wrap:anywhere;
+        text-shadow:0 1px 8px rgba(0,0,0,.7);
+      }
+      body:has(#contactForm) a[data-profile="email"]:focus-visible,
+      body:has(#contactForm) a[data-profile="email"]:hover {
+        color:#fff !important;
+        text-decoration:underline;
+        text-underline-offset:4px;
+      }
       body:has(#contactForm) #contactForm label {
         color:#f1f5f9 !important;
       }
