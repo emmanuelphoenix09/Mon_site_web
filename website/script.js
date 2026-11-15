@@ -246,47 +246,6 @@ function closeProjectsModal() {
    - Vérifie si le clic est sur le modal lui-même (pas sur .modal-content)
    - Améliore l'UX en permettant de fermer par clic ext
    ======================================== */
-/* ========================================
-   FONCTION: filterProjects
-   Filtre les projets par catégorie sur la page projects
-   - 'all' affiche tous les projets
-   - Masque/affiche les projects selon leur data-category
-   - Met à jour les boutons de filtre (classe active)
-   ======================================== */
-function filterProjects(category) {
-    const projects = document.querySelectorAll('.project-card');
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const sections = document.querySelectorAll('.project-section');
-
-    sections.forEach(section => {
-        const matches = category === 'all' || Array.from(section.querySelectorAll('.project-card')).some(card => card.dataset.category === category);
-        section.classList.toggle('is-hidden', !matches);
-    });
-
-    projects.forEach(project => {
-        const matches = category === 'all' || project.dataset.category === category;
-        project.style.display = matches ? 'block' : 'none';
-        project.style.animation = matches ? 'fadeIn 0.3s ease' : 'none';
-    });
-
-    filterBtns.forEach(btn => {
-        const isActive = btn.dataset.filter === category;
-        btn.classList.toggle('active', isActive);
-    });
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    filterButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            filterProjects(button.dataset.filter);
-        });
-    });
-
-    if (filterButtons.length) {
-        filterProjects('all');
-    }
-});
 
 
 
