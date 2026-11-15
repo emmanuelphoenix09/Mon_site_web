@@ -1884,3 +1884,45 @@ body:not(.catalog-page) footer {
 /* Icônes SVG locales : indépendantes des polices et CDN tiers. */
 .pa-icon{display:inline-block;width:1em;height:1em;flex:0 0 auto;vertical-align:-.125em;overflow:visible;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pa-icon text{stroke:none;fill:currentColor;font-family:Arial,sans-serif;font-weight:700;text-anchor:middle}
+
+
+/* PAGE PROJETS — contraste renforcé et suppression définitive des filtres */
+body:has(.project-section) > section,
+body:has(.project-section) > section * {
+  color-scheme: dark;
+}
+body:has(.project-section) > section > div > .mb-16 > p:first-child {
+  color:#fdba74 !important;
+}
+body:has(.project-section) > section > div > .mb-16 h2 {
+  color:#ffffff !important;
+  text-shadow:0 2px 14px rgba(0,0,0,.35);
+}
+body:has(.project-section) > section > div > .mb-16 p:not(:first-child) {
+  color:#e4e4e7 !important;
+}
+body:has(.project-section) #projectsLoadStatus {
+  color:#e4e4e7 !important;
+}
+body:has(.project-section) .project-section > h2 {
+  color:#ffffff !important;
+}
+body:has(.project-section) .project-card h3 {
+  color:#ffffff !important;
+}
+body:has(.project-section) .project-card p {
+  color:#d4d4d8 !important;
+}
+body:has(.project-section) .project-card a {
+  color:#fdba74 !important;
+}
+body:has(.project-section) .project-card a:hover {
+  color:#fed7aa !important;
+}
+/* Aucun bandeau, bouton ou conteneur de filtrage ne doit apparaître. */
+body:has(.project-section) .sticky-subnav,
+body:has(.project-section) #projectFilters,
+body:has(.project-section) .filter-btn,
+body:has(.project-section) [data-project-filters] {
+  display:none !important;
+}
