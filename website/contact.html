@@ -174,27 +174,9 @@
                          RÉSEAUX SOCIAUX
                          Liens vers les plateformes principales (LinkedIn, Instagram, Behance, GitHub)
                          ======================================== -->
-                    <div id="socialLinksSection" class="pt-6 border-t border-white/10">
+                    <div id="socialLinksSection" class="pt-6 border-t border-white/10" hidden>
                         <p class="text-sm text-zinc-400 mb-4">Suivez-moi sur les réseaux</p>
-                        <!-- Conteneur pour les 4 boutons sociaux -->
-                        <div id="socialLinkItems" class="flex gap-4">
-                            <!-- Icône LinkedIn -->
-                            <a href="#" class="w-12 h-12 bg-zinc-900 hover:bg-orange-500 rounded-lg flex items-center justify-center transition-all duration-300">
-                                <i class="fab fa-linkedin text-xl"></i>
-                            </a>
-                            <!-- Icône Instagram -->
-                            <a href="#" class="w-12 h-12 bg-zinc-900 hover:bg-orange-500 rounded-lg flex items-center justify-center transition-all duration-300">
-                                <i class="fab fa-instagram text-xl"></i>
-                            </a>
-                            <!-- Icône Behance -->
-                            <a href="#" class="w-12 h-12 bg-zinc-900 hover:bg-orange-500 rounded-lg flex items-center justify-center transition-all duration-300">
-                                <i class="fab fa-behance text-xl"></i>
-                            </a>
-                            <!-- Icône GitHub -->
-                            <a href="#" class="w-12 h-12 bg-zinc-900 hover:bg-orange-500 rounded-lg flex items-center justify-center transition-all duration-300">
-                                <i class="fab fa-github text-xl"></i>
-                            </a>
-                        </div>
+                        <div id="socialLinkItems" class="flex gap-4"></div>
                     </div>
                 </div>
 
@@ -238,6 +220,7 @@
                             Envoyer le message
                             <i class="fas fa-paper-plane"></i>
                         </button>
+                        <p id="contactDeliveryStatus" class="mt-4 text-sm text-orange-200" role="status" aria-live="polite" hidden></p>
                     </form>
                 </div>
             </div>

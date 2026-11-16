@@ -29,8 +29,36 @@ function downloadCV() {
    Remplacez YOUR_SERVICE_ID, YOUR_TEMPLATE_ID et YOUR_PUBLIC_KEY
    Obtenez ces valeurs sur https://www.emailjs.com
    ======================================== */
-if (typeof emailjs !== 'undefined') {
-    emailjs.init("VOTRE_PUBLIC_KEY"); // À remplacer avec votre PUBLIC KEY EmailJS
+const EMAILJS_CONFIG = {
+    publicKey: 'VOTRE_PUBLIC_KEY',
+    serviceId: 'VOTRE_SERVICE_ID',
+    templateId: 'VOTRE_TEMPLATE_ID'
+};
+
+function showContactFallback({ nom, email, sujet, message }, reason) {
+    const status = document.getElementById('contactDeliveryStatus');
+    const emailAnchor = document.querySelector('a[data-profile="email"]');
+    const recipient = emailAnchor?.getAttribute('href')?.replace(/^mailto:/i, '')
+        || 'emmanuelphoenix09@gmail.com';
+    const body = [
+        `Nom : ${nom}`,
+        `E-mail : ${email}`,
+        `Sujet : ${sujet}`,
+        '',
+        message
+    ].join('\n');
+    const link = document.createElement('a');
+    link.href = `mailto:${recipient}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(body)}`;
+    link.className = 'font-semibold underline underline-offset-4';
+    link.textContent = 'Ouvrir votre messagerie';
+
+    if (status) {
+        status.replaceChildren(document.createTextNode(`${reason} `), link);
+        status.hidden = false;
+        return;
+    }
+
+    alert(`${reason} Contactez ${recipient}.`);
 }
 
 /* ========================================
@@ -45,8 +73,15 @@ if (typeof emailjs !== 'undefined') {
 function handleSubmit(e) {
     e.preventDefault();
     
-    if (typeof emailjs === 'undefined') {
-        alert("Le service d'envoi d'email n'est pas disponible pour le moment.");
+    const isEmailJsConfigured = Object.values(EMAILJS_CONFIG)
+        .every(value => value && !value.startsWith('VOTRE_'));
+    if (typeof emailjs === 'undefined' || !isEmailJsConfigured) {
+        showContactFallback({
+            nom: document.getElementById('messageNom').value,
+            email: document.getElementById('messageEmail').value,
+            sujet: document.getElementById('messageSubject').value,
+            message: document.getElementById('messageContent').value
+        }, "L'envoi automatique n'est pas configuré.");
         return;
     }
 
@@ -70,7 +105,8 @@ function handleSubmit(e) {
     };
     
     // Envoyer l'email via EmailJS
-    emailjs.send("VOTRE_SERVICE_ID", "VOTRE_TEMPLATE_ID", templateParams)
+    emailjs.init(EMAILJS_CONFIG.publicKey);
+    emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, templateParams)
         .then(function(response) {
             console.log('Email envoyé avec succès !', response);
             
@@ -83,8 +119,8 @@ function handleSubmit(e) {
             // Réinitialiser le formulaire
             form.reset();
         }, function(error) {
-            console.log('Erreur lors de l\'envoi du message :', error);
-            alert('Erreur lors de l\'envoi du message. Veuillez réessayer.');
+            console.error("L'envoi du message par EmailJS a échoué.", error);
+            showContactFallback({ nom, email, sujet, message }, "L'envoi automatique a échoué.");
         });
 }
 
@@ -276,7 +312,7 @@ function initMobileBottomNav() {
         link.href = item.href;
         link.innerHTML = '<i class="fas ' + item.icon + '" aria-hidden="true"></i><span>' + item.label + '</span>';
 
-        if (currentPage === item.href) {
+        if (currentPage === item.href.split('#')[0]) {
             link.classList.add('active');
             link.setAttribute('aria-current', 'page');
         }

@@ -1868,7 +1868,7 @@ body:not(.catalog-page) footer {
   background:rgba(7,7,9,.92) !important;
   border-top:1px solid rgba(255,255,255,.09) !important;
 }
-@media(max-width:767px) {
+@media(max-width:820px) {
   body:not(.catalog-page) .catalog-nav { min-height:64px; padding:0 16px; gap:10px; }
   body:not(.catalog-page) .catalog-cart { padding:10px 12px; font-size:.72rem; }
   body:not(.catalog-page) .catalog-menu-toggle { display:inline-flex; align-items:center; justify-content:center; }
