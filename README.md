@@ -13,9 +13,10 @@ Le dépôt sépare le site web et l'application Android d'administration :
 ## Mise à jour du site et de Netlify
 
 Le fichier `netlify.toml` configure `website/` comme dossier de publication
-sans commande de build. Le dépôt GitHub `Mon_site` est réservé à l'APK ; ne le
-connecte pas comme source de publication du site. Le dossier `website/` doit
-être déployé séparément sur Netlify.
+sans commande de build. Dans Netlify, connecte le dépôt GitHub
+`emmanuelphoenix09/Mon_site_web`, branche `main`, avec `website` comme dossier
+de publication. Le dépôt `Mon_site`, séparé, est réservé à l'application
+Android et ne doit pas servir de source au site web.
 
 Les notes propres au site se trouvent dans
 [`website/readme.md`](website/readme.md).
