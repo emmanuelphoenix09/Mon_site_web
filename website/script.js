@@ -35,8 +35,17 @@ const EMAILJS_TEMPLATE_ID = "VOTRE_TEMPLATE_ID";
 const isEmailJsConfigured = [EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID]
     .every(value => value && !value.startsWith("VOTRE_"));
 
-if (typeof emailjs !== 'undefined' && isEmailJsConfigured) {
-    emailjs.init(EMAILJS_PUBLIC_KEY);
+function initializeEmailJs() {
+    if (typeof emailjs !== 'undefined' && isEmailJsConfigured) {
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+    }
+}
+
+// EmailJS est chargé en différé depuis le <head> : attendre DOMContentLoaded avant l'initialisation.
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeEmailJs, { once: true });
+} else {
+    initializeEmailJs();
 }
 
 /* ========================================
