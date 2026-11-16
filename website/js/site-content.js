@@ -341,15 +341,14 @@ async function loadSocialLinks() {
         });
 
         if (!cards.length) {
-            section.hidden = true;
+            section.classList.add('hidden');
             return;
         }
 
         container.replaceChildren(...cards);
-        section.hidden = false;
     } catch (error) {
         console.error('Impossible de charger les liens sociaux depuis Supabase.', error);
-        section.hidden = true;
+        section.classList.add('hidden');
     }
 }
 
