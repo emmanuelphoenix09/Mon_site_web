@@ -21,6 +21,7 @@ Un portfolio web moderne et responsif avec structure multi-pages.
 | Page | Description | URL |
 |------|-------------|-----|
 | **Accueil** | Présentation et héro avec CTA | `index.html` |
+| **Catalogue** | Catalogue de services et prestations numériques | `catalogue.html` |
 | **À propos** | Bio et contexte professionnel | `apropos.html` |
 | **Projets** | Showcase de 5+ projets | `projets.html` |
 | **Compétences** | Barres de compétences animées + skills additionnelles | `competences.html` |

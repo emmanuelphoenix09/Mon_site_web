@@ -1,7 +1,8 @@
-const CACHE_NAME = "portfolio-emmanuel-v5";
+const CACHE_NAME = "portfolio-emmanuel-v9";
 const APP_SHELL = [
   "/",
   "/index.html",
+  "/catalogue.html",
   "/apropos.html",
   "/projets.html",
   "/competences.html",
@@ -9,6 +10,15 @@ const APP_SHELL = [
   "/style.css",
   "/script.js",
   "/js/icons.js",
+  "/js/catalogue.js",
+  "/images/catalogue-windows.jpg",
+  "/images/catalogue-maintenance.jpg",
+  "/images/catalogue-support.jpg",
+  "/images/catalogue-network.jpg",
+  "/images/catalogue-hardware.jpg",
+  "/images/catalogue-printing.jpg",
+  "/images/catalogue-development.jpg",
+  "/images/catalogue-design.jpg",
   "/js/site-content.js",
   "/js/projects.js",
   "/js/supabase.js"

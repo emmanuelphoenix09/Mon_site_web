@@ -69,6 +69,29 @@ body.page-background {
                 url('images/fond.jpg') fixed center/cover;
 }
 
+/* Amélioration globale de lisibilité sur les pages sombres */
+body.page-background .text-zinc-200,
+body.page-background .text-zinc-300,
+body.page-background .text-zinc-400,
+body.page-background .text-zinc-500,
+body.page-background .text-zinc-600,
+body.page-background .text-zinc-700,
+body.page-background .text-zinc-800,
+body.page-background p,
+body.page-background li,
+body.page-background span,
+body.page-background small,
+body.page-background label,
+body.page-background a:not(.catalog-cart):not(.catalog-brand):not(.portfolio-mobile-nav a) {
+    color: #e7e5e4 !important;
+}
+
+body.page-background .text-orange-300,
+body.page-background .text-orange-400,
+body.page-background .text-orange-500 {
+    color: #fdba74 !important;
+}
+
 /* Surcharge Tailwind : Rendre transparents tous les conteneurs zinc */
 .bg-zinc-950 {
     background-color: transparent !important;
@@ -1306,7 +1329,7 @@ body {
 .catalog-nav { max-width:1400px; min-height:68px; margin:auto; padding:0 28px; display:flex; align-items:center; justify-content:space-between; gap:24px; color:#fff; }
 .catalog-brand { display:flex; align-items:center; gap:10px; flex-shrink:0; }
 .catalog-brand img { width:42px; height:42px; object-fit:contain; }
-.catalog-brand span,.catalog-brand small { display:block; }
+.catalog-brand > span,.catalog-brand small { display:block; }
 .catalog-brand strong { font-size:1.05rem; letter-spacing:-.03em; }
 .catalog-brand strong::first-letter { color:#ff8a00; }
 .catalog-brand small { color:#b7c4d7; font-size:.68rem; margin-top:2px; }
@@ -1452,7 +1475,7 @@ body {
 
 
 /* PHOENIXART / EMMANUEL — harmonisation de toutes les pages secondaires */
-body:not(.catalog-page) { background:#f5f7fb !important; color:#182338 !important; font-family:Inter,system-ui,-apple-system,sans-serif; padding-bottom:0; }
+body:not(.catalog-page) { background:#f5f7fb !important; color:#f4f4f5 !important; font-family:Inter,system-ui,-apple-system,sans-serif; padding-bottom:0; }
 body:not(.catalog-page) nav.fixed { background:rgba(255,255,255,.94)!important; border-bottom:1px solid #e6eaf1!important; box-shadow:0 8px 28px rgba(22,37,62,.06); backdrop-filter:blur(18px); }
 body:not(.catalog-page) nav.fixed > div { max-width:1240px; padding-top:15px!important; padding-bottom:15px!important; }
 body:not(.catalog-page) nav.fixed h1 { color:#182338!important; font-size:1.25rem!important; font-weight:800; letter-spacing:-.04em; }
@@ -1468,8 +1491,8 @@ body:not(.catalog-page) .bg-orange-500, body:not(.catalog-page) .bg-orange-600 {
 body:not(.catalog-page) .hover\\:bg-orange-500:hover { background:#d97500!important; }
 body:not(.catalog-page) .bg-zinc-950, body:not(.catalog-page) .bg-black { background:#fff!important; }
 body:not(.catalog-page) .bg-zinc-900, body:not(.catalog-page) .bg-zinc-900\\/60, body:not(.catalog-page) .bg-zinc-900\\/40, body:not(.catalog-page) .bg-zinc-800\\/50 { background:#fff!important; }
-body:not(.catalog-page) .text-white { color:#182338!important; }
-body:not(.catalog-page) .text-zinc-400, body:not(.catalog-page) .text-zinc-300 { color:#66748b!important; }
+body:not(.catalog-page) .text-white { color:#f4f4f5!important; }
+body:not(.catalog-page) .text-zinc-400, body:not(.catalog-page) .text-zinc-300 { color:#d4d4d8!important; }
 body:not(.catalog-page) .border-white\\/10, body:not(.catalog-page) .border-white\\/5 { border-color:#e4e9f1!important; }
 body:not(.catalog-page) .rounded-2xl { border-radius:20px; }
 body:not(.catalog-page) .bg-zinc-900\/60, body:not(.catalog-page) .bg-zinc-900\/40, body:not(.catalog-page) .bg-zinc-800\/50 { box-shadow:0 12px 32px rgba(23,42,70,.055); }
@@ -1557,7 +1580,7 @@ body:not(.catalog-page) .bg-zinc-800\/50 { backdrop-filter:blur(7px); }
 
 /* PHOENIXART — identité visuelle unifiée : maintenance et réseau */
 :root {
-  --phoenix-service-bg: url("https://images.pexels.com/photos/10558598/pexels-photo-10558598.jpeg?cs=srgb&dl=pexels-elias-gamez-2002621-10558598.jpg&fm=jpg");
+  --phoenix-service-bg: url("https://images.pexels.com/photos/10558598/pexels-photo-10558598.jpeg?auto=compress&cs=tinysrgb&w=1200&h=900");
   --pa-bg:#09090b;
   --pa-surface:#18181b;
   --pa-orange:#f97316;
@@ -1875,10 +1898,13 @@ body:not(.catalog-page) footer {
 }
 
 
-/* Logo PhoenixArt : Phoenix orange, art blanc — en-tête et pied de page */
-.catalog-brand .brand-phoenix { color:#f97316 !important; }
-.catalog-brand .brand-art { color:#fff !important; }
-.catalog-brand strong { display:inline-flex; align-items:baseline; gap:0; }
+/* Logo Phoenixart */
+.catalog-brand strong { color:#ffffff !important; font-weight:800; letter-spacing:-0.02em; }
+body.page-background span.brand-phoenix { color:#f97316 !important; }
+body.page-background span.brand-art { color:#ffffff !important; }
+.catalog-brand:hover .brand-phoenix { color:#fb923c !important; }
+.catalog-brand:hover .brand-art { color:#ffffff !important; }
+.brand-accent { color:#f97316 !important; }
 
 
 /* Icônes SVG locales : indépendantes des polices et CDN tiers. */

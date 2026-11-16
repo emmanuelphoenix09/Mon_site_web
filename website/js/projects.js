@@ -30,6 +30,16 @@ function safeUrl(value) {
     }
 }
 
+function isPakouAdmin(projectTitle) {
+    const normalizedTitle = (projectTitle || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]/gi, '')
+        .toLowerCase();
+
+    return normalizedTitle === 'pakouadmin';
+}
+
 function createProjectCard(project, categorySlug) {
     const card = makeElement('article', 'project-card group p-4');
     card.dataset.category = categorySlug;
@@ -69,10 +79,12 @@ function createProjectCard(project, categorySlug) {
     }
 
     const links = makeElement('div', 'flex flex-wrap gap-4 mt-4');
-    [
-        ['project_url', 'Voir le projet'],
-        ['github_url', 'Voir le code']
-    ].forEach(([property, label]) => {
+    const projectLinks = [['project_url', 'Voir le projet']];
+    if (!isPakouAdmin(project.title)) {
+        projectLinks.push(['github_url', 'Voir le code']);
+    }
+
+    projectLinks.forEach(([property, label]) => {
         const href = safeUrl(project[property]);
         if (!href) {
             return;

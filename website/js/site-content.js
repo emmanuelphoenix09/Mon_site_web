@@ -42,6 +42,10 @@ async function loadProfile() {
         const field = target.dataset.profile;
         const value = profile[field];
         if (!value) {
+            if (field === 'photo_url' && target instanceof HTMLImageElement) {
+                target.removeAttribute('src');
+                target.classList.add('hidden');
+            }
             return;
         }
 
@@ -50,6 +54,11 @@ async function loadProfile() {
             if (url && target instanceof HTMLImageElement) {
                 target.src = url;
                 target.alt = profile.full_name || target.alt;
+                target.classList.remove('hidden', 'opacity-0');
+                target.classList.add('opacity-100');
+            } else if (target instanceof HTMLImageElement) {
+                target.removeAttribute('src');
+                target.classList.add('hidden');
             }
             return;
         }

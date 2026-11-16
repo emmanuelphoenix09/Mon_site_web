@@ -255,10 +255,10 @@ function closeProjectsModal() {
    Générée automatiquement sur toutes les pages
    ======================================== */
 function initMobileBottomNav() {
-    if (document.querySelector('.mobile-bottom-nav')) return;
+    if (document.querySelector('.mobile-bottom-nav, .catalog-mobile-nav')) return;
 
     const items = [
-        { href: 'index.html', icon: 'fa-house', label: 'Accueil' },
+        { href: 'index.html#accueil', icon: 'fa-house', label: 'Accueil' },
         { href: 'apropos.html', icon: 'fa-user', label: 'À propos' },
         { href: 'projets.html', icon: 'fa-grid-2', label: 'Projets' },
         { href: 'competences.html', icon: 'fa-chart-simple', label: 'Compétences' },

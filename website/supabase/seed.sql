@@ -168,15 +168,9 @@ where not exists (
       and skills.name = content.name
 );
 
-insert into public.services (title, slug, description, display_order, is_visible)
-values
-    ('Solutions numériques', 'solutions-numeriques',
-     'Conception d''applications, outils internes et interfaces orientées utilisateur.', 1, true),
-    ('Administration IT', 'administration-it',
-     'Installation, maintenance, assistance technique et gestion des infrastructures.', 2, true),
-    ('Design & communication', 'design-communication',
-     'Identité visuelle, supports digitaux, branding et visuels marketing.', 3, true)
-on conflict (slug) do nothing;
+update public.services
+set is_visible = false
+where slug in ('solutions-numeriques', 'administration-it', 'design-communication');
 
 insert into public.profiles (
     full_name,
