@@ -60,7 +60,7 @@ function handleSubmit(e) {
 
     // Sans identifiants EmailJS configurés, préparer un courriel sans afficher de faux succès.
     if (typeof emailjs === 'undefined' || !isEmailJsConfigured) {
-        const body = [`Nom : ${nom}`, `Email : ${email}`, "", message].join("\\n");
+        const body = [`Nom : ${nom}`, `Email : ${email}`, "", message].join("\n");
         const mailto = `mailto:emmanuelphoenix09@gmail.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(body)}`;
         alert("L'envoi automatique n'est pas configuré. Votre application de messagerie va s'ouvrir avec le message prérempli ; il restera à l'envoyer.");
         window.location.href = mailto;
