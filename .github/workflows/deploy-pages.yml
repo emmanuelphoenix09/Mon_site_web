@@ -1,0 +1,85 @@
+name: Deploy website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare online-only site for GitHub Pages
+        run: |
+          mkdir -p _site
+          cp -R website/. _site/
+          rm -f _site/sw.js
+          # The project Pages site is served below /Mon_site_web/.
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          manifest_path = Path("_site/manifest.webmanifest")
+          if manifest_path.exists():
+              manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+              manifest["start_url"] = "/Mon_site_web/index.html"
+              manifest["scope"] = "/Mon_site_web/"
+              for icon in manifest.get("icons", []):
+                  src = icon.get("src", "")
+                  if src.startswith("/"):
+                      icon["src"] = "/Mon_site_web" + src
+              manifest_path.write_text(
+                  json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+                  encoding="utf-8"
+              )
+          PY
+          # Do not register a service worker or cache resources for offline use.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          script = Path("_site/script.js")
+          if script.exists():
+              content = script.read_text(encoding="utf-8")
+              content = re.sub(
+                  r"/\* Enregistrement du service worker pour l'installation PWA \*/[\s\S]*$",
+                  "/* Service worker désactivé sur GitHub Pages : site en ligne uniquement. */\n",
+                  content
+              )
+              script.write_text(content, encoding="utf-8")
+          PY
+          touch _site/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
