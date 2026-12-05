@@ -29,8 +29,23 @@ function downloadCV() {
    Remplacez YOUR_SERVICE_ID, YOUR_TEMPLATE_ID et YOUR_PUBLIC_KEY
    Obtenez ces valeurs sur https://www.emailjs.com
    ======================================== */
-if (typeof emailjs !== 'undefined') {
-    emailjs.init("VOTRE_PUBLIC_KEY"); // À remplacer avec votre PUBLIC KEY EmailJS
+const EMAILJS_PUBLIC_KEY = "VOTRE_PUBLIC_KEY";
+const EMAILJS_SERVICE_ID = "VOTRE_SERVICE_ID";
+const EMAILJS_TEMPLATE_ID = "VOTRE_TEMPLATE_ID";
+const isEmailJsConfigured = [EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID]
+    .every(value => value && !value.startsWith("VOTRE_"));
+
+function initializeEmailJs() {
+    if (typeof emailjs !== 'undefined' && isEmailJsConfigured) {
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+    }
+}
+
+// EmailJS est chargé en différé depuis le <head> : attendre DOMContentLoaded avant l'initialisation.
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeEmailJs, { once: true });
+} else {
+    initializeEmailJs();
 }
 
 /* ========================================
@@ -45,20 +60,22 @@ if (typeof emailjs !== 'undefined') {
 function handleSubmit(e) {
     e.preventDefault();
     
-    if (typeof emailjs === 'undefined') {
-        alert("Le service d'envoi d'email n'est pas disponible pour le moment.");
+    const form = document.getElementById('contactForm');
+    const successMessage = document.getElementById('successMessage');
+    const nom = document.getElementById('messageNom').value.trim();
+    const email = document.getElementById('messageEmail').value.trim();
+    const sujet = document.getElementById('messageSubject').value.trim();
+    const message = document.getElementById('messageContent').value.trim();
+
+    // Sans identifiants EmailJS configurés, préparer un courriel sans afficher de faux succès.
+    if (typeof emailjs === 'undefined' || !isEmailJsConfigured) {
+        const body = [`Nom : ${nom}`, `Email : ${email}`, "", message].join("\n");
+        const mailto = `mailto:emmanuelphoenix09@gmail.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(body)}`;
+        alert("L'envoi automatique n'est pas configuré. Votre application de messagerie va s'ouvrir avec le message prérempli ; il restera à l'envoyer.");
+        window.location.href = mailto;
         return;
     }
 
-    const form = document.getElementById('contactForm');
-    const successMessage = document.getElementById('successMessage');
-    
-    // Récupérer les valeurs du formulaire
-    const nom = document.getElementById('messageNom').value;
-    const email = document.getElementById('messageEmail').value;
-    const sujet = document.getElementById('messageSubject').value;
-    const message = document.getElementById('messageContent').value;
-    
     // Paramètres pour EmailJS
     const templateParams = {
         to_email: "emmanuelphoenix09@gmail.com", // À remplacer avec votre email
@@ -70,7 +87,7 @@ function handleSubmit(e) {
     };
     
     // Envoyer l'email via EmailJS
-    emailjs.send("VOTRE_SERVICE_ID", "VOTRE_TEMPLATE_ID", templateParams)
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
         .then(function(response) {
             console.log('Email envoyé avec succès !', response);
             
@@ -293,9 +310,12 @@ document.addEventListener('DOMContentLoaded', initMobileBottomNav);
 /* Enregistrement du service worker pour l'installation PWA */
 if ("serviceWorker" in navigator && window.isSecureContext) {
     window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/sw.js", { scope: "/" })
+        navigator.serviceWorker.register("/sw.js", {
+            scope: "/",
+            updateViaCache: "none"
+        }).then((registration) => registration.update())
             .catch((error) => {
-                console.error("Impossible d'enregistrer le service worker PWA :", error);
+                console.error("Impossible d'enregistrer ou d'actualiser le service worker PWA :", error);
             });
     });
 }

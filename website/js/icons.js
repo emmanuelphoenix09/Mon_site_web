@@ -52,7 +52,14 @@
   "fa-instagram": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"18\" cy=\"6\" r=\"1\"/>",
   "fa-behance": "<rect x=\"2\" y=\"6\" width=\"20\" height=\"13\" rx=\"2\"/><text x=\"12\" y=\"15\" font-size=\"8\">Bē</text>",
   "fa-github": "<path d=\"M9 19c-5 1-5-3-7-4m14 7v-3a3 3 0 0 0-1-2c4 0 7-2 7-7a5 5 0 0 0-1-3 5 5 0 0 0-1-4s-2 0-4 2a14 14 0 0 0-8 0C6 3 4 3 4 3a5 5 0 0 0-1 4 5 5 0 0 0-1 3c0 5 3 7 7 7a3 3 0 0 0-1 2v3\"/>",
-  "fa-check-circle": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/>"
+  "fa-check-circle": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/>",
+  "fa-list-check": "<path d=\"m3 6 2 2 4-4M3 13l2 2 4-4M3 20l2 2 4-4M12 7h9M12 14h9M12 21h9\"/>",
+  "fa-grid-2": "<rect x=\"3\" y=\"3\" width=\"8\" height=\"8\" rx=\"1\"/><rect x=\"13\" y=\"3\" width=\"8\" height=\"8\" rx=\"1\"/><rect x=\"3\" y=\"13\" width=\"8\" height=\"8\" rx=\"1\"/><rect x=\"13\" y=\"13\" width=\"8\" height=\"8\" rx=\"1\"/>",
+  "fa-chart-simple": "<path d=\"M4 20V11h4v9Zm6 0V4h4v16Zm6 0v-7h4v7Z\"/>",
+  "fa-link": "<path d=\"M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7\"/>",
+  "fa-facebook": "<path d=\"M14 8h4V4h-4c-3.3 0-5 2-5 5v3H6v4h3v5h4v-5h4l1-4h-5V9c0-.7.3-1 1-1Z\"/>",
+  "fa-youtube": "<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"4\"/><path d=\"m10 9 5 3-5 3Z\"/>",
+  "fa-x-twitter": "<path d=\"M5 4h4l10 16h-4Zm14 0-6 7m-2 2-6 7\"/>"
 };
   const aliases = { 'fa-user-cog':'fa-user-cog', 'fa-screwdriver-wrench':'fa-screwdriver-wrench', 'fa-tools':'fa-tools' };
   const ns = 'http://www.w3.org/2000/svg';
