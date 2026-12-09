@@ -1026,7 +1026,7 @@ body {
 
 .footer-links a:hover { color: #ffad2e; }
 
-.mobile-bottom-nav { display: none; }
+
 
 @media (max-width: 1100px) {
     .desktop-nav-action { display: none; }
@@ -1036,9 +1036,7 @@ body {
 }
 
 @media (max-width: 767px) {
-    body {
-        padding-bottom: calc(76px + env(safe-area-inset-bottom));
-    }
+    
 
     .site-nav {
         top: 10px;
@@ -1221,30 +1219,14 @@ body {
 
     .back-to-top {
         right: 14px;
-        bottom: calc(88px + env(safe-area-inset-bottom));
+        bottom: 14px;
         width: 42px;
         height: 42px;
         z-index: 60;
     }
 
-    .mobile-bottom-nav {
-        position: fixed;
-        left: 10px;
-        right: 10px;
-        bottom: calc(9px + env(safe-area-inset-bottom));
-        z-index: 1000;
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        padding: 7px 5px;
-        border: 1px solid rgba(255,255,255,.10);
-        border-radius: 20px;
-        background: rgba(10,10,12,.90);
-        backdrop-filter: blur(22px);
-        -webkit-backdrop-filter: blur(22px);
-        box-shadow: 0 15px 45px rgba(0,0,0,.45);
-    }
+    
 
-    .mobile-bottom-nav a {
         min-width: 0;
         min-height: 56px;
         display: flex;
@@ -1259,22 +1241,19 @@ body {
         transition: .2s ease;
     }
 
-    .mobile-bottom-nav a i {
         font-size: 1.02rem;
     }
 
-    .mobile-bottom-nav a.active {
         color: #ffad2e;
         background: rgba(255,153,0,.10);
     }
 
-    .mobile-bottom-nav a:active {
         transform: scale(.94);
     }
 }
 
 @media (min-width: 768px) {
-    .mobile-bottom-nav { display: none !important; }
+    
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1401,7 +1380,7 @@ body {
 .catalog-footer-contact { display:flex; flex-wrap:wrap; gap:18px; color:#c3cee0; font-size:.72rem; }
 .catalog-footer-contact i { margin-right:6px; color:#ff9900; }
 .catalog-footer>p { color:#93a3ba; font-size:.67rem; }
-.catalog-mobile-nav { display:none; }
+
 @media(max-width:900px) {
  .catalog-nav { padding:0 18px; }
  .catalog-nav-links { gap:16px; }
@@ -1413,7 +1392,7 @@ body {
  .catalog-footer { flex-wrap:wrap; }
 }
 @media(max-width:650px) {
- .catalog-page { padding-bottom:calc(74px + env(safe-area-inset-bottom)) !important; }
+ 
  .catalog-nav { min-height:61px; padding:0 15px; }
  .catalog-brand img { width:36px; height:36px; }
  .catalog-brand strong { font-size:.98rem; }
@@ -1466,10 +1445,7 @@ body {
  .catalog-footer .catalog-brand { justify-content:center; }
  .catalog-footer-contact { justify-content:center; flex-direction:column; gap:10px; margin:17px 0; }
  .catalog-footer>p { font-size:.63rem; }
- .catalog-mobile-nav { position:fixed; display:grid; grid-template-columns:repeat(4,1fr); left:10px; right:10px; bottom:calc(8px + env(safe-area-inset-bottom)); z-index:1000; padding:6px 5px; border:1px solid #ffffff1c; border-radius:18px; background:rgba(7,20,38,.96); box-shadow:0 12px 35px #0005; backdrop-filter:blur(18px); }
- .catalog-mobile-nav a { min-height:49px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; color:#9baac0; font-size:.6rem; font-weight:700; }
- .catalog-mobile-nav a i { font-size:1rem; }
- .catalog-mobile-nav a.active,.catalog-mobile-nav a:hover { color:#ff9900; }
+ 
 }
 @media(prefers-reduced-motion:reduce) { .catalog-card,.catalog-card-image img,.catalog-order { transition:none !important; } }
 
@@ -1634,7 +1610,7 @@ body:has(#messageContent) {
 .catalog-footer>p {color:var(--pa-muted)!important;font-size:.68rem}
 body:not(.catalog-page) footer.catalog-footer {margin:0!important;padding:28px clamp(18px,4vw,60px)!important;background:#111113!important;border-top:1px solid var(--pa-border)!important;color:#fff!important}
 body:not(.catalog-page) footer.catalog-footer p {color:var(--pa-muted)!important}
-.catalog-mobile-nav {display:none}
+
 @media(max-width:767px) {
   body.page-background {background-attachment:scroll}
   .catalog-page .catalog-main {background-attachment:scroll}
@@ -1643,17 +1619,7 @@ body:not(.catalog-page) footer.catalog-footer p {color:var(--pa-muted)!important
   .catalog-footer-contact {margin:19px 0;flex-direction:column;align-items:center;gap:12px}
   .catalog-footer>p {font-size:.65rem}
   body:not(.catalog-page) footer.catalog-footer {padding:25px 17px!important}
-  body.page-background {padding-bottom:calc(78px + env(safe-area-inset-bottom))}
-  .catalog-mobile-nav {
-    position:fixed;left:9px;right:9px;bottom:calc(8px + env(safe-area-inset-bottom));
-    z-index:1000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
-    padding:7px 4px;background:rgba(24,24,27,.96);
-    border:1px solid rgba(255,255,255,.13);border-radius:18px;
-    box-shadow:0 12px 35px #0008;backdrop-filter:blur(18px);
-  }
-  .catalog-mobile-nav a {min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#a1a1aa;font-size:.6rem;font-weight:700}
-  .catalog-mobile-nav a i {font-size:1rem}
-  .catalog-mobile-nav a.active,.catalog-mobile-nav a:hover {color:var(--pa-orange)}
+
 }
 
 /* PHOENIXART — harmonisation finale des pages Réalisations, Compétences et Contact */
