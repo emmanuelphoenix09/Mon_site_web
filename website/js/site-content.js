@@ -196,10 +196,20 @@ const SERVICE_ICONS = {
 function renderServices(services) {
     const cards = services.map(service => {
         const card = makeElement('article', 'bg-zinc-900/70 border border-white/10 rounded-3xl p-7 shadow-xl');
-        const iconClass = SERVICE_ICONS[service.title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()]
-            || 'fas fa-briefcase';
+        const iconUrl = safeUrl(service.icon);
         const icon = makeElement('div', 'text-3xl mb-4 text-orange-400');
-        icon.append(makeElement('i', iconClass));
+        if (iconUrl) {
+            const image = document.createElement('img');
+            image.src = iconUrl;
+            image.alt = '';
+            image.loading = 'lazy';
+            image.className = 'w-16 h-16 mx-auto object-contain';
+            icon.append(image);
+        } else {
+            const iconClass = SERVICE_ICONS[service.title.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase()]
+                || 'fas fa-briefcase';
+            icon.append(makeElement('i', iconClass));
+        }
         card.append(icon, makeElement('h2', 'text-xl font-bold mb-3', service.title));
         if (service.description) {
             card.append(makeElement('p', 'text-zinc-400', service.description));

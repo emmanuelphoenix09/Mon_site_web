@@ -6,7 +6,9 @@ export async function fetchSupabaseRows(table, query) {
     url.search = new URLSearchParams(query).toString();
 
     const response = await fetch(url, {
+        cache: 'no-store',
         headers: {
+            'Cache-Control': 'no-cache',
             apikey: SUPABASE_PUBLISHABLE_KEY,
             Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
         }
