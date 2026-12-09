@@ -83,6 +83,10 @@ l'inventaire actuel.
 - Les projets, compétences, services, profil, expériences et liens sociaux sont
   maintenant chargés depuis Supabase avec conservation du HTML historique en
   cas de panne de réseau.
+- Les réalisations publiées chargent également leur galerie `project_images` :
+  l’image de couverture et les autres rendus sont affichés dans la fiche, avec
+  ouverture individuelle en grand format. Les liens de démonstration et GitHub
+  restent facultatifs.
 - Les images ajoutées depuis l’administration web ou Android sont redimensionnées
   à 1600 px maximum et converties en WebP (qualité 82 %) avant leur téléversement.
   Les icônes de service sont converties en WebP en 64 × 64 px ; les CV PDF et
