@@ -1,7 +1,7 @@
 import { fetchSupabaseRows } from './supabase.js';
 
 const PROJECTS_QUERY = {
-    select: 'id,title,short_description,description,cover_image_url,project_url,github_url,is_featured,display_order,project_categories(name,slug,display_order)',
+    select: 'id,title,short_description,description,cover_image_url,project_url,github_url,is_featured,display_order,project_categories(name,slug,display_order),project_images(image_url,alt_text,display_order,is_cover)',
     is_published: 'eq.true',
     order: 'display_order.asc,created_at.desc'
 };
@@ -44,32 +44,59 @@ function createProjectCard(project, categorySlug) {
     const card = makeElement('article', 'project-card group p-4');
     card.dataset.category = categorySlug;
 
-    const imageUrl = safeUrl(project.cover_image_url);
-    if (imageUrl) {
-        const imageButton = makeElement(
-            'button',
-            'block w-full aspect-video bg-zinc-950/40 rounded-xl overflow-hidden mb-5 cursor-pointer'
-        );
-        imageButton.type = 'button';
-        imageButton.setAttribute('aria-label', `Agrandir l’image du projet ${project.title}`);
+    const gallery = Array.isArray(project.project_images) ? [...project.project_images] : [];
+    gallery.sort((a, b) => Number(b.is_cover) - Number(a.is_cover)
+        || (a.display_order ?? 0) - (b.display_order ?? 0));
+    const coverUrl = safeUrl(project.cover_image_url)
+        || safeUrl(gallery.find(image => image.is_cover)?.image_url)
+        || safeUrl(gallery[0]?.image_url);
 
-        const image = document.createElement('img');
-        image.src = imageUrl;
-        image.alt = project.title;
-        image.loading = 'lazy';
-        image.className = 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500';
-        imageButton.append(image);
-        imageButton.addEventListener('click', () => window.openLightbox(imageUrl));
-        card.append(imageButton);
+    const uniqueImages = new Map();
+    if (coverUrl) uniqueImages.set(coverUrl, { image_url: coverUrl, alt_text: project.title });
+    gallery.forEach(image => {
+        const url = safeUrl(image.image_url);
+        if (url && !uniqueImages.has(url)) uniqueImages.set(url, image);
+    });
+    const images = [...uniqueImages.values()];
+
+    if (images.length) {
+        const mainButton = makeElement('button',
+            'block w-full aspect-video bg-zinc-950/40 rounded-xl overflow-hidden mb-3 cursor-pointer');
+        mainButton.type = 'button';
+        mainButton.setAttribute('aria-label', `Agrandir les images du projet ${project.title}`);
+        const mainImage = document.createElement('img');
+        mainImage.src = images[0].image_url;
+        mainImage.alt = images[0].alt_text || project.title;
+        mainImage.loading = 'lazy';
+        mainImage.className = 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500';
+        mainButton.append(mainImage);
+        mainButton.addEventListener('click', () => window.openLightbox(images[0].image_url));
+        card.append(mainButton);
+
+        if (images.length > 1) {
+            const thumbnails = makeElement('div', 'grid grid-cols-4 gap-2 mb-5');
+            images.slice(1).forEach((item, index) => {
+                const thumbButton = makeElement('button',
+                    'aspect-video overflow-hidden rounded-lg bg-zinc-950/40 border border-white/10');
+                thumbButton.type = 'button';
+                thumbButton.setAttribute('aria-label', `Afficher l’image ${index + 2} du projet ${project.title}`);
+                const thumb = document.createElement('img');
+                thumb.src = item.image_url;
+                thumb.alt = item.alt_text || `${project.title} — image ${index + 2}`;
+                thumb.loading = 'lazy';
+                thumb.className = 'w-full h-full object-cover';
+                thumbButton.append(thumb);
+                thumbButton.addEventListener('click', () => window.openLightbox(item.image_url));
+                thumbnails.append(thumbButton);
+            });
+            card.append(thumbnails);
+        }
     }
 
     const content = makeElement('div');
     if (project.is_featured) {
-        content.append(makeElement(
-            'p',
-            'text-xs uppercase tracking-widest text-orange-300 mb-2',
-            'Projet en vedette'
-        ));
+        content.append(makeElement('p',
+            'text-xs uppercase tracking-widest text-orange-300 mb-2', 'Projet en vedette'));
     }
     content.append(makeElement('h3', 'text-xl font-bold mb-2', project.title));
 
@@ -80,26 +107,18 @@ function createProjectCard(project, categorySlug) {
 
     const links = makeElement('div', 'flex flex-wrap gap-4 mt-4');
     const projectLinks = [['project_url', 'Voir le projet']];
-    if (!isPakouAdmin(project.title)) {
-        projectLinks.push(['github_url', 'Voir le code']);
-    }
-
+    if (!isPakouAdmin(project.title)) projectLinks.push(['github_url', 'Voir le code']);
     projectLinks.forEach(([property, label]) => {
         const href = safeUrl(project[property]);
-        if (!href) {
-            return;
-        }
-
-        const link = makeElement('a', 'text-sm font-semibold text-orange-300 hover:text-orange-200', label);
+        if (!href) return;
+        const link = makeElement('a',
+            'text-sm font-semibold text-orange-300 hover:text-orange-200', label);
         link.href = href;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         links.append(link);
     });
-    if (links.childElementCount) {
-        content.append(links);
-    }
-
+    if (links.childElementCount) content.append(links);
     card.append(content);
     return card;
 }
