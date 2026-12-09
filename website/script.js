@@ -267,46 +267,6 @@ function closeProjectsModal() {
 
 
 
-/* ========================================
-   NAVIGATION MOBILE BASSE
-   Générée automatiquement sur toutes les pages
-   ======================================== */
-function initMobileBottomNav() {
-    if (document.querySelector('.mobile-bottom-nav, .catalog-mobile-nav')) return;
-
-    const items = [
-        { href: 'index.html#accueil', icon: 'fa-house', label: 'Accueil' },
-        { href: 'apropos.html', icon: 'fa-user', label: 'À propos' },
-        { href: 'projets.html', icon: 'fa-grid-2', label: 'Projets' },
-        { href: 'competences.html', icon: 'fa-chart-simple', label: 'Compétences' },
-        { href: 'contact.html', icon: 'fa-paper-plane', label: 'Contact' }
-    ];
-
-    const nav = document.createElement('nav');
-    nav.className = 'mobile-bottom-nav';
-    nav.setAttribute('aria-label', 'Navigation mobile');
-
-    const currentPage = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
-
-    items.forEach(item => {
-        const link = document.createElement('a');
-        link.href = item.href;
-        link.innerHTML = '<i class="fas ' + item.icon + '" aria-hidden="true"></i><span>' + item.label + '</span>';
-
-        if (currentPage === item.href) {
-            link.classList.add('active');
-            link.setAttribute('aria-current', 'page');
-        }
-
-        nav.appendChild(link);
-    });
-
-    document.body.appendChild(nav);
-}
-
-document.addEventListener('DOMContentLoaded', initMobileBottomNav);
-
-
 /* Enregistrement du service worker pour l'installation PWA */
 if ("serviceWorker" in navigator && window.isSecureContext) {
     window.addEventListener("load", () => {
