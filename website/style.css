@@ -1036,9 +1036,7 @@ body {
 }
 
 @media (max-width: 767px) {
-    body {
-        padding-bottom: calc(76px + env(safe-area-inset-bottom));
-    }
+    
 
     .site-nav {
         top: 10px;
