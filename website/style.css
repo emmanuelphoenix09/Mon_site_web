@@ -1221,7 +1221,7 @@ body {
 
     .back-to-top {
         right: 14px;
-        bottom: calc(88px + env(safe-area-inset-bottom));
+        bottom: 14px;
         width: 42px;
         height: 42px;
         z-index: 60;
@@ -1229,7 +1229,6 @@ body {
 
     
 
-    .mobile-bottom-nav a {
         min-width: 0;
         min-height: 56px;
         display: flex;
@@ -1244,16 +1243,13 @@ body {
         transition: .2s ease;
     }
 
-    .mobile-bottom-nav a i {
         font-size: 1.02rem;
     }
 
-    .mobile-bottom-nav a.active {
         color: #ffad2e;
         background: rgba(255,153,0,.10);
     }
 
-    .mobile-bottom-nav a:active {
         transform: scale(.94);
     }
 }
@@ -1452,9 +1448,6 @@ body {
  .catalog-footer-contact { justify-content:center; flex-direction:column; gap:10px; margin:17px 0; }
  .catalog-footer>p { font-size:.63rem; }
  
- .catalog-mobile-nav a { min-height:49px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; color:#9baac0; font-size:.6rem; font-weight:700; }
- .catalog-mobile-nav a i { font-size:1rem; }
- .catalog-mobile-nav a.active,.catalog-mobile-nav a:hover { color:#ff9900; }
 }
 @media(prefers-reduced-motion:reduce) { .catalog-card,.catalog-card-image img,.catalog-order { transition:none !important; } }
 
@@ -1628,11 +1621,7 @@ body:not(.catalog-page) footer.catalog-footer p {color:var(--pa-muted)!important
   .catalog-footer-contact {margin:19px 0;flex-direction:column;align-items:center;gap:12px}
   .catalog-footer>p {font-size:.65rem}
   body:not(.catalog-page) footer.catalog-footer {padding:25px 17px!important}
-  body.page-background {padding-bottom:calc(78px + env(safe-area-inset-bottom))}
-  
-  .catalog-mobile-nav a {min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#a1a1aa;font-size:.6rem;font-weight:700}
-  .catalog-mobile-nav a i {font-size:1rem}
-  .catalog-mobile-nav a.active,.catalog-mobile-nav a:hover {color:var(--pa-orange)}
+
 }
 
 /* PHOENIXART — harmonisation finale des pages Réalisations, Compétences et Contact */
